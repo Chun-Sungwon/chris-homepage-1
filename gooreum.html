@@ -116,9 +116,8 @@
     .trait p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; word-break: keep-all; }
 
     .gallery-section { background: #eeefe7; }
-    .gallery { display: grid; grid-template-columns: 1.15fr .85fr .85fr; gap: 16px; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
     .gallery figure { position: relative; min-height: 300px; margin: 0; overflow: hidden; border-radius: 20px; background: #dfe3d8; }
-    .gallery figure:first-child { min-height: 380px; }
     .gallery img { height: 100%; min-height: inherit; object-fit: cover; transition: transform .35s ease; }
     .gallery figure:hover img { transform: scale(1.04); }
     .gallery figcaption {
@@ -133,7 +132,6 @@
       font-size: 13px;
       font-weight: 750;
     }
-
     .closing { padding: 0 0 90px; }
     .closing-card {
       display: flex;
@@ -252,21 +250,13 @@
       <div class="wrap">
         <div class="section-heading">
           <p class="eyebrow">GOOREUM'S PHOTO ALBUM</p>
-          <h2>귀여운 순간 저장하기</h2>
-          <p>보고 있으면 자꾸 웃음이 나는 강아지들의 순간을 모았어요.</p>
+          <h2>구름이의 귀여운 순간</h2>
+          <p>구름이와 함께한 소중한 순간을 담았어요.</p>
         </div>
         <div class="gallery">
           <figure>
-            <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="카메라를 바라보는 귀여운 강아지" loading="lazy">
-            <figcaption>초롱초롱, 무슨 생각 중일까?</figcaption>
-          </figure>
-          <figure>
-            <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="산책을 즐기는 강아지" loading="lazy">
-            <figcaption>바깥 구경은 언제나 신나요</figcaption>
-          </figure>
-          <figure>
-            <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="잔디밭에 앉아 쉬는 강아지" loading="lazy">
-            <figcaption>잠깐 쉬었다 갈까요?</figcaption>
+            <img src="IMG_6845.JPG" alt="주인의 품에 안겨 있는 구름이" loading="lazy">
+            <figcaption>구름이와 함께한 순간</figcaption>
           </figure>
         </div>
       </div>

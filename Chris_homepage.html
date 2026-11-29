@@ -66,9 +66,8 @@
     .hero {
       min-height: 590px;
       display: grid;
-      grid-template-columns: 1.15fr .85fr;
+      grid-template-columns: 1fr;
       align-items: center;
-      gap: 56px;
       padding: 72px 0 84px;
     }
 
@@ -123,62 +122,6 @@
       box-shadow: 0 10px 28px rgba(255, 201, 77, .14);
     }
     .button.secondary { color: #e6e9f2; background: rgba(255, 255, 255, .045); }
-
-    .hero-card {
-      position: relative;
-      min-height: 390px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      overflow: hidden;
-      padding: 30px;
-      border: 1px solid rgba(255, 255, 255, .16);
-      border-radius: 28px;
-      background:
-        linear-gradient(155deg, rgba(48, 65, 107, .3), rgba(15, 23, 42, .94)),
-        radial-gradient(ellipse at 56% 31%, rgba(255, 226, 122, .16), transparent 42%),
-        #19223a;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, .28);
-    }
-
-    .hero-card::before, .hero-card::after {
-      position: absolute;
-      content: "";
-      pointer-events: none;
-    }
-
-    .hero-card::before {
-      width: 250px;
-      height: 250px;
-      top: 28px;
-      right: -15px;
-      border: 1px solid rgba(255, 226, 122, .27);
-      border-radius: 50%;
-      box-shadow: 0 0 0 32px rgba(255, 255, 255, .025), 0 0 0 64px rgba(255, 255, 255, .02);
-    }
-
-    .hero-card::after {
-      width: 210px;
-      height: 210px;
-      top: 78px;
-      right: 5px;
-      border: 1px solid rgba(255, 255, 255, .1);
-      transform: rotate(45deg);
-    }
-
-    .card-mark {
-      position: absolute;
-      top: 74px;
-      right: 63px;
-      color: rgba(255, 226, 122, .85);
-      font-size: 84px;
-      font-weight: 250;
-      letter-spacing: -.12em;
-    }
-
-    .card-label { position: relative; z-index: 1; margin: 0 0 10px; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .14em; }
-    .hero-card blockquote { position: relative; z-index: 1; margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 750; line-height: 1.5; letter-spacing: -.04em; word-break: keep-all; }
-    .hero-card .signature { position: relative; z-index: 1; margin: 18px 0 0; color: var(--muted); font-size: 13px; }
 
     section.content { padding: 82px 0; border-top: 1px solid var(--line); }
     .section-heading { max-width: 660px; margin-bottom: 34px; }
@@ -300,8 +243,7 @@
     footer a:hover { color: #fff; }
 
     @media (max-width: 760px) {
-      .hero { min-height: auto; grid-template-columns: 1fr; gap: 40px; padding: 66px 0; }
-      .hero-card { min-height: 320px; }
+      .hero { min-height: auto; padding: 66px 0; }
       .services { grid-template-columns: 1fr; }
       .service { min-height: auto; }
       .approach { grid-template-columns: 1fr; gap: 32px; }
@@ -316,8 +258,6 @@
       nav a { font-size: 12px; }
       nav a:last-child { display: none; }
       .hero { padding: 56px 0; }
-      .hero-card { min-height: 285px; padding: 24px; }
-      .card-mark { top: 46px; right: 45px; font-size: 70px; }
       section.content { padding: 62px 0; }
       footer { flex-direction: column; }
     }
@@ -343,21 +283,15 @@
   <main>
     <div class="wrap hero">
       <div>
-        <p class="eyebrow">REAL ESTATE · PARTNERSHIP</p>
-        <h1>Chris의 홈페이지<br><em>오신것을 환영합니다</em></h1>
-        <p class="lead">공인중개사 천성원입니다. 좋은 선택은 충분히 살펴보는 데서 시작됩니다. 부동산 중개와 자산관리, 협업에 관한 이야기를 나눠 보세요.</p>
+        <p class="eyebrow">CHRIS · PERSONAL PAGE</p>
+        <h1>Welcome Chris' Home!</h1>
+        <p class="lead">안녕하세요, 천성원입니다. 이곳에서 저의 이력과 관심사를 소개합니다. 편하게 둘러봐 주세요.</p>
         <div class="actions">
-          <a class="button primary" href="partnership.html">협업 문의하기 <span aria-hidden="true">&nbsp;↗</span></a>
-          <a class="button secondary" href="#services">어떤 일을 하나요?</a>
+          <a class="button primary" href="partnership.html">연락하기 <span aria-hidden="true">&nbsp;↗</span></a>
+          <a class="button secondary" href="#history">이력 보기</a>
           <a class="button secondary" href="/blog-access">네이버 블로그 <span aria-hidden="true">&nbsp;↗</span></a>
         </div>
       </div>
-      <aside class="hero-card" aria-label="천성원의 소개">
-        <span class="card-mark" aria-hidden="true">價</span>
-        <p class="card-label">A THOUGHTFUL PARTNER</p>
-        <blockquote>“공간을 보는 눈,<br>가치를 잇는 마음.”</blockquote>
-        <p class="signature">천성원 · 공인중개사 / 부동산 중개 및 자산관리</p>
-      </aside>
     </div>
 
     <section class="content" id="services">
