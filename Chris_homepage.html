@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#153f78">
-  <meta name="description" content="천성원과 함께 부동산의 가치를 살피고, 더 나은 선택을 만들어 보세요.">
+  <meta name="description" content="천성원 부동산 안내 페이지입니다. 부동산 중개 및 자산관리 상담 소개, 상담 준비 체크리스트와 문의 방법을 확인할 수 있습니다.">
   <meta name="google-adsense-account" content="ca-pub-4896868645548042">
   <title>천성원 | 부동산의 가치를 함께 찾습니다</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4896868645548042"
@@ -479,16 +479,41 @@
         </div>
         <div id="disqus_thread"></div>
         <script>
-          var disqus_config = function () {
-            this.page.url = window.location.href;
-            this.page.identifier = window.location.pathname;
-          };
-          (function() {
-            var d = document, s = d.createElement('script');
-            s.src = 'https://https-chris-homepage-1-pages-dev-chris-homepage.disqus.com/embed.js';
-            s.setAttribute('data-timestamp', +new Date());
-            (d.head || d.body).appendChild(s);
-          })();
+          let commentsRequested = false;
+          function loadComments() {
+            if (commentsRequested) return;
+            commentsRequested = true;
+            window.disqus_config = function () {
+              this.page.url = window.location.href;
+              this.page.identifier = window.location.pathname;
+            };
+
+            const script = document.createElement("script");
+            script.src = "https://https-chris-homepage-1-pages-dev-chris-homepage.disqus.com/embed.js";
+            script.async = true;
+            script.setAttribute("data-timestamp", String(Date.now()));
+            script.onerror = function () {
+              commentsRequested = false;
+              const notice = document.createElement("p");
+              notice.textContent = "댓글을 불러오지 못했습니다. 페이지를 새로고침해 다시 시도해 주세요.";
+              document.getElementById("disqus_thread").replaceChildren(notice);
+              console.error("Failed to load the Disqus comments script.");
+            };
+            document.head.appendChild(script);
+          }
+
+          const commentsSection = document.getElementById("comments");
+          if ("IntersectionObserver" in window) {
+            const commentsObserver = new IntersectionObserver(function (entries, observer) {
+              if (entries.some(function (entry) { return entry.isIntersecting; })) {
+                observer.disconnect();
+                loadComments();
+              }
+            }, { rootMargin: "200px 0px" });
+            commentsObserver.observe(commentsSection);
+          } else {
+            loadComments();
+          }
         </script>
         <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
       </div>
@@ -499,10 +524,10 @@
     <span>© 천성원. All rights reserved.</span>
     <a href="index.html">천성원의 로또 번호 도구</a>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
   <script>
     const MODEL_URL = "https://teachablemachine.withgoogle.com/models/LcLUAgomV/";
+    const TENSORFLOW_URL = "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js";
+    const TEACHABLE_MACHINE_URL = "https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js";
     const CLASS_NAMES_KO = { Cat: "고양이", Dog: "강아지" };
 
     let model;
@@ -519,6 +544,24 @@
 
     function setStatus(message) {
       classifierStatus.textContent = message;
+    }
+
+    function loadExternalScript(src) {
+      return new Promise(function (resolve, reject) {
+        const script = document.createElement("script");
+        script.src = src;
+        script.async = true;
+        script.onload = resolve;
+        script.onerror = function () {
+          reject(new Error(`Failed to load script: ${src}`));
+        };
+        document.head.appendChild(script);
+      });
+    }
+
+    async function loadClassifierLibraries() {
+      if (!window.tf) await loadExternalScript(TENSORFLOW_URL);
+      if (!window.tmImage) await loadExternalScript(TEACHABLE_MACHINE_URL);
     }
 
     function createPredictionRows(predictions) {
@@ -578,6 +621,8 @@
       setStatus("모델과 카메라를 준비하는 중입니다...");
 
       try {
+        await loadClassifierLibraries();
+
         if (!model) {
           model = await tmImage.load(
             MODEL_URL + "model.json",
@@ -605,7 +650,7 @@
         animationFrameId = window.requestAnimationFrame(loop);
       } catch (error) {
         console.error(error);
-        setStatus("카메라를 시작할 수 없습니다. 브라우저 권한과 HTTPS 연결을 확인해 주세요.");
+        setStatus("AI 모델이나 카메라를 준비할 수 없습니다. 네트워크 연결, 카메라 권한, HTTPS 연결을 확인해 주세요.");
         startButton.disabled = false;
       }
     }
