@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#153f78">
-  <meta name="description" content="천성원 부동산 안내 페이지입니다. 부동산 중개 및 자산관리 상담 소개, 상담 준비 체크리스트와 문의 방법을 확인할 수 있습니다.">
+  <meta name="description" content="천성원 개인 홈페이지입니다. 직장인 자기계발, 영어, 공인중개사·관광통역안내사 자격증과 21년간의 대기업 업무 경험을 소개합니다.">
   <meta name="google-adsense-account" content="ca-pub-4896868645548042">
-  <title>천성원 | 부동산의 가치를 함께 찾습니다</title>
+  <title>천성원 | 직장인의 자기계발과 실무 경험</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4896868645548042"
      crossorigin="anonymous"></script>
   <style>
@@ -131,7 +131,7 @@
     .section-heading h2 { margin: 0; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.05em; }
     .section-heading p { margin: 12px 0 0; color: var(--muted); line-height: 1.8; word-break: keep-all; }
 
-    .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .service {
       min-height: 225px;
       padding: 25px;
@@ -143,71 +143,51 @@
     .service-number { color: var(--accent); font-size: 12px; font-weight: 850; letter-spacing: .1em; }
     .service h3 { margin: 20px 0 10px; font-size: 19px; letter-spacing: -.03em; }
     .service p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; word-break: keep-all; }
-    a.service {
-      color: inherit;
-      text-decoration: none;
-      transition: transform .18s ease, border-color .18s ease, background .18s ease;
-    }
-    a.service:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 226, 122, .42);
-      background: rgba(35, 46, 76, .88);
-    }
-
-    .guide-list {
-      display: grid;
-      gap: 14px;
-      max-width: 860px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .guide-item {
-      padding: 22px 24px;
+    .study-content { display: grid; gap: 18px; max-width: 900px; }
+    .study-section {
+      padding: 24px;
       border: 1px solid var(--line);
       border-radius: 18px;
       background: var(--panel);
     }
-    .guide-item h3 { margin: 0 0 9px; font-size: 17px; }
-    .guide-item p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; word-break: keep-all; }
-    .guide-note {
-      max-width: 860px;
-      margin: 16px 0 0;
-      color: #c4cbd9;
-      font-size: 13px;
-      line-height: 1.75;
-      word-break: keep-all;
-    }
+    .study-section h3 { margin: 0 0 14px; font-size: 20px; letter-spacing: -.03em; }
+    .study-section h4 { margin: 20px 0 10px; color: var(--accent); font-size: 16px; }
+    .study-section p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.85; word-break: keep-all; }
+    .study-section p + p { margin-top: 10px; }
+    .study-list { display: grid; gap: 10px; margin: 0; padding-left: 22px; color: var(--muted); }
+    .study-list li { padding-left: 3px; font-size: 14px; line-height: 1.85; word-break: keep-all; }
+    .study-list li + li { margin-top: 2px; }
+    .study-list a { color: var(--accent); }
 
-    .history-list { max-width: 760px; margin: 0; padding: 0; list-style: none; }
-    .history-item {
-      display: grid;
-      grid-template-columns: 100px 1fr;
-      align-items: center;
-      gap: 20px;
-      padding: 24px 26px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: var(--panel);
-    }
-    .history-year { color: var(--accent); font-size: 15px; font-weight: 850; }
-    .history-item p { margin: 0; font-size: 15px; font-weight: 700; }
-
-    .approach {
+    .career-grid {
       display: grid;
       grid-template-columns: .8fr 1.2fr;
-      gap: 50px;
-      align-items: start;
+      gap: 24px;
+      align-items: stretch;
     }
+    .career-highlight, .career-details {
+      padding: clamp(24px, 4vw, 38px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel);
+    }
+    .career-highlight { display: flex; flex-direction: column; justify-content: space-between; }
+    .career-years { display: block; margin: 10px 0; color: var(--accent); font-size: clamp(48px, 7vw, 76px); font-weight: 850; letter-spacing: -.07em; line-height: 1; }
+    .career-highlight p, .career-details p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.85; word-break: keep-all; }
+    .career-highlight h3, .career-details h3 { margin: 0 0 12px; font-size: 19px; }
+    .career-details { display: grid; align-content: center; gap: 20px; }
+    .career-details article + article { padding-top: 18px; border-top: 1px solid var(--line); }
 
-    .approach-copy h2 { margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.05em; }
-    .approach-copy p { margin: 15px 0 0; color: var(--muted); line-height: 1.85; word-break: keep-all; }
-    .steps { display: grid; gap: 0; }
-    .step { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 0 0 25px; }
-    .step + .step { padding-top: 22px; border-top: 1px solid var(--line); }
-    .step-index { color: var(--accent); font-size: 12px; font-weight: 850; }
-    .step h3 { margin: 0 0 7px; font-size: 16px; }
-    .step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; word-break: keep-all; }
+    .credential-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1120px; }
+    .credential-card {
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel);
+    }
+    .credential-card span { color: var(--accent); font-size: 12px; font-weight: 850; letter-spacing: .1em; }
+    .credential-card h3 { margin: 18px 0 8px; font-size: 20px; }
+    .credential-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
 
     .contact {
       display: flex;
@@ -222,50 +202,6 @@
 
     .contact h2 { margin: 0; font-size: clamp(24px, 4vw, 34px); letter-spacing: -.05em; }
     .contact p { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
-
-    .classifier {
-      display: grid;
-      grid-template-columns: minmax(260px, .85fr) 1.15fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-    .classifier-panel {
-      min-height: 270px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      background: rgba(10, 18, 34, .72);
-    }
-    #webcam-container { width: 100%; }
-    #webcam-container canvas {
-      width: 100% !important;
-      max-height: 360px;
-      height: auto !important;
-      display: block;
-      border-radius: 21px;
-    }
-    .classifier-controls {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 28px;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      background: var(--panel);
-    }
-    .classifier-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .classifier-actions button { cursor: pointer; }
-    .classifier-actions button:disabled { cursor: not-allowed; opacity: .55; }
-    #classifier-status { min-height: 21px; margin: 0; color: var(--muted); font-size: 13px; }
-    #label-container { display: grid; gap: 13px; }
-    .prediction-row { display: grid; grid-template: auto / 62px 1fr 48px; align-items: center; gap: 10px; }
-    .prediction-name { font-size: 14px; font-weight: 800; }
-    .prediction-percent { text-align: right; color: var(--accent); font-size: 13px; font-weight: 800; }
-    .prediction-track { height: 10px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, .09); }
-    .prediction-bar { width: 0; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #78aaff, var(--accent)); transition: width .18s ease; }
 
     footer {
       display: flex;
@@ -284,19 +220,20 @@
       .hero { min-height: auto; padding: 66px 0; }
       .services { grid-template-columns: 1fr; }
       .service { min-height: auto; }
-      .approach { grid-template-columns: 1fr; gap: 32px; }
+      .career-grid { grid-template-columns: 1fr; }
+      .credential-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .contact { align-items: flex-start; flex-direction: column; }
-      .classifier { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 480px) {
       .wrap { width: min(100% - 32px, 1120px); }
-      .header { min-height: 68px; }
-      nav { gap: 13px; }
+      .header { min-height: 68px; flex-wrap: wrap; padding: 12px 0; }
+      nav { width: 100%; gap: 16px; overflow-x: auto; }
       nav a { font-size: 12px; }
-      nav a:last-child { display: none; }
+      nav a { flex: 0 0 auto; white-space: nowrap; }
       .hero { padding: 56px 0; }
       section.content { padding: 62px 0; }
+      .credential-grid { grid-template-columns: 1fr; }
       footer { flex-direction: column; }
     }
 
@@ -323,10 +260,11 @@
   <header class="wrap header" id="top">
     <a class="brand" href="#top" aria-label="천성원 홈">CHUN <span>·</span> 천성원</a>
     <nav aria-label="주요 메뉴">
-      <a href="#services">함께하는 일</a>
-      <a href="#history">이력</a>
-      <a href="#approach">진행 방식</a>
-      <a href="#animal-classifier">얼굴 판별</a>
+      <a href="#interests">관심 분야</a>
+      <a href="#experience">경력과 강점</a>
+      <a href="#credentials">자격증</a>
+      <a href="#broker-exam-study">합격 수기</a>
+      <a href="#comments">댓글</a>
       <a href="#contact">문의하기</a>
     </nav>
   </header>
@@ -334,176 +272,192 @@
   <main>
     <div class="wrap hero">
       <div>
-        <p class="eyebrow">CHRIS · PERSONAL PAGE</p>
-        <h1>Welcome Chris' Home!</h1>
-        <p class="lead">안녕하세요, 천성원입니다. 이곳에서 저의 이력과 관심사를 소개합니다. 편하게 둘러봐 주세요.</p>
+        <p class="eyebrow">CAREER · GROWTH · ENGLISH</p>
+        <h1>직장인의 자기계발,<br><em>꾸준히 배우고 나눕니다</em></h1>
+        <p class="lead">안녕하세요, 천성원입니다. 21년간 대기업에서 쌓은 업무 경험과 공인중개사·관광통역안내사 자격, 영어를 바탕으로 직장인의 성장 이야기를 기록합니다.</p>
         <div class="actions">
-          <a class="button primary" href="partnership.html">연락하기 <span aria-hidden="true">&nbsp;↗</span></a>
-          <a class="button secondary" href="#history">이력 보기</a>
+          <a class="button primary" href="#interests">관심 분야 보기 <span aria-hidden="true">&nbsp;↓</span></a>
+          <a class="button secondary" href="#broker-exam-study">합격 수기 읽기</a>
           <a class="button secondary" href="/blog-access">네이버 블로그 <span aria-hidden="true">&nbsp;↗</span></a>
         </div>
       </div>
     </div>
 
-    <section class="content" id="services">
+    <section class="content" id="interests">
       <div class="wrap">
         <div class="section-heading">
-          <p class="eyebrow">WHAT I DO</p>
-          <h2>필요한 순간에, 함께 고민합니다</h2>
-          <p>부동산과 관련한 다양한 고민을 듣고, 각 상황에 맞는 다음 단계를 함께 찾아갑니다.</p>
+          <p class="eyebrow">INTERESTS &amp; STRENGTHS</p>
+          <h2>일과 삶을 성장시키는 배움</h2>
+          <p>직장 생활에서 얻은 경험을 바탕으로 꾸준한 자기계발과 실용적인 배움에 관심을 두고 있습니다.</p>
         </div>
         <div class="services">
           <article class="service">
-            <span class="service-number">01 / BROKERAGE</span>
-            <h3>부동산 중개</h3>
-            <p>조건과 우선순위를 꼼꼼히 살피며, 신뢰를 바탕으로 부동산 거래의 과정을 함께합니다.</p>
+            <span class="service-number">01 / SELF-DEVELOPMENT</span>
+            <h3>직장인 자기계발</h3>
+            <p>바쁜 일상 속에서도 배우고 성장할 수 있는 방법을 찾고, 직접 경험한 내용을 꾸준히 기록합니다.</p>
           </article>
           <article class="service">
-            <span class="service-number">02 / ASSET CARE</span>
-            <h3>부동산 자산관리</h3>
-            <p>보유 자산의 운영과 관리에 관한 고민을 나누고, 꾸준히 살펴볼 수 있는 방향을 모색합니다.</p>
+            <span class="service-number">02 / ENGLISH</span>
+            <h3>영어</h3>
+            <p>오랜 시간 꾸준히 쌓아 온 영어 실력을 바탕으로, 업무와 일상에서 활용하는 영어에 관심이 있습니다.</p>
           </article>
           <article class="service">
-            <span class="service-number">03 / COLLABORATION</span>
-            <h3>협업과 콘텐츠</h3>
-            <p>함께 만들 수 있는 아이디어와 공동 마케팅, 콘텐츠 제안을 열린 마음으로 검토합니다.</p>
+            <span class="service-number">03 / WORK KNOW-HOW</span>
+            <h3>직장 내 실무 노하우</h3>
+            <p>21년간 대기업에서 일하며 쌓은 업무 경험과 조직 생활의 Know-how가 강점입니다.</p>
           </article>
-          <a class="service" id="regional-analysis" href="regional-analysis.html">
-            <span class="service-number">04 / REGIONAL ANALYSIS</span>
-            <h3>지역별 분석</h3>
-            <p>관심 지역의 특성과 시장 흐름을 살펴보고, 지역별 매매와 투자 방향을 함께 분석합니다.</p>
-          </a>
         </div>
       </div>
     </section>
 
-    <section class="content" id="consultation-guide">
-      <div class="wrap">
-        <article>
-          <div class="section-heading">
-            <p class="eyebrow">REAL ESTATE CHECKLIST</p>
-            <h2>부동산 상담 전에 준비하면 좋은 것</h2>
-            <p>상담 전에 목적과 조건을 정리하면 필요한 질문을 빠뜨리지 않고, 여러 선택지를 차분히 비교하는 데 도움이 됩니다.</p>
-          </div>
-          <ol class="guide-list">
-            <li class="guide-item">
-              <h3>1. 가장 중요한 목적을 정리합니다</h3>
-              <p>실거주, 임대, 매매 등 이번 상담에서 해결하려는 일을 먼저 적어 보세요. 목적에 따라 우선해서 살펴볼 조건이 달라질 수 있습니다.</p>
-            </li>
-            <li class="guide-item">
-              <h3>2. 희망 조건과 조정 가능한 조건을 나눕니다</h3>
-              <p>희망 지역, 주택 유형, 면적, 입주 또는 거래 시기처럼 원하는 조건을 적고, 꼭 필요한 조건과 상황에 따라 조정할 조건을 구분해 보세요.</p>
-            </li>
-            <li class="guide-item">
-              <h3>3. 예산과 자금 일정을 함께 살펴봅니다</h3>
-              <p>거래 금액뿐 아니라 부대 비용과 자금 마련 시점도 확인해 두면 계획을 세우기 쉽습니다. 대출 가능 여부와 세금은 개인 상황과 거래 유형에 따라 달라지므로 금융기관이나 관련 전문가에게 별도로 확인하세요.</p>
-            </li>
-            <li class="guide-item">
-              <h3>4. 물건과 거래 조건을 확인할 질문을 준비합니다</h3>
-              <p>관심 있는 물건의 주소나 안내 자료가 있다면 준비하고, 권리관계·건축물 현황·이용 제한 등 확인하고 싶은 점을 적어 두세요. 필요한 서류와 확인 항목은 물건과 거래 유형에 따라 달라질 수 있습니다.</p>
-            </li>
-            <li class="guide-item">
-              <h3>5. 상담 뒤 결정할 다음 단계를 정합니다</h3>
-              <p>상담 후 추가로 확인할 내용, 필요한 자료, 다시 검토할 날짜를 정리해 두면 급하게 결정하는 일을 줄이고 다음 단계를 체계적으로 진행할 수 있습니다.</p>
-            </li>
-          </ol>
-          <p class="guide-note">이 안내는 일반적인 상담 준비를 돕기 위한 자료입니다. 실제 계약, 세금, 대출 및 법률상 판단은 개별 상황과 최신 기준에 따라 달라질 수 있으므로 공식 자료와 해당 분야 전문가를 통해 확인해 주세요.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="content" id="history">
+    <section class="content" id="experience">
       <div class="wrap">
         <div class="section-heading">
-          <p class="eyebrow">MY HISTORY</p>
-          <h2>천성원의 이력</h2>
-          <p>학업과 경력, 자격 취득 이력을 소개합니다.</p>
+          <p class="eyebrow">CAREER &amp; KNOW-HOW</p>
+          <h2>21년간 쌓아 온 대기업 실무 경험</h2>
+          <p>긴 직장 생활에서 배운 업무 경험을 나누고, 일하는 사람들의 성장에 보탬이 되고 싶습니다.</p>
         </div>
-        <ol class="history-list">
-          <li class="history-item">
-            <time class="history-year" datetime="2005">05년</time>
-            <p>아주대학교 응용화학과 졸업</p>
-          </li>
-          <li class="history-item">
-            <span class="history-year">05년 ~ 현재</span>
-            <p>LG Display 근무</p>
-          </li>
-          <li class="history-item">
-            <time class="history-year" datetime="2021">21년</time>
-            <p>공인중개사 취득</p>
-          </li>
-          <li class="history-item">
-            <time class="history-year" datetime="2022">22년</time>
-            <p>관광통역 안내사 취득</p>
-          </li>
-        </ol>
+        <div class="career-grid">
+          <article class="career-highlight">
+            <div>
+              <span class="service-number">CORPORATE EXPERIENCE</span>
+              <strong class="career-years">21년</strong>
+            </div>
+            <p>대기업에서 쌓은 실무 경험과 직장 내 Know-how를 바탕으로, 일과 자기계발을 함께 고민합니다.</p>
+          </article>
+          <div class="career-details">
+            <article>
+              <h3>대기업 업무 경험</h3>
+              <p>2005년부터 LG Display에서 근무하며 다양한 업무와 조직 생활을 경험해 왔습니다.</p>
+            </article>
+            <article>
+              <h3>현장에서 배운 Know-how</h3>
+              <p>직장 생활을 통해 쌓은 업무 노하우와 경험을 정리하고 나누는 데 관심이 있습니다.</p>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="content" id="approach">
-      <div class="wrap approach">
-        <div class="approach-copy">
-          <p class="eyebrow">HOW WE WORK</p>
-          <h2>서두르기보다<br>제대로 살펴봅니다</h2>
-          <p>상황을 충분히 듣고, 중요한 조건을 함께 정리합니다. 이해하기 쉬운 소통과 차분한 검토를 바탕으로 다음 선택을 돕겠습니다.</p>
+    <section class="content" id="credentials">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">CERTIFICATIONS</p>
+          <h2>배움으로 이어 온 자격</h2>
+          <p>직장 생활과 병행해 준비하고 취득한 자격증입니다.</p>
         </div>
-        <div class="steps">
-          <article class="step">
-            <span class="step-index">STEP 01</span>
-            <div><h3>이야기를 듣습니다</h3><p>원하시는 목표와 현재 상황, 우선으로 고려할 조건을 확인합니다.</p></div>
+        <div class="credential-grid">
+          <article class="credential-card">
+            <span>2021 · REAL ESTATE AGENT</span>
+            <h3>공인중개사</h3>
+            <p>32회 시험 초시 동차 합격 경험과 과목별 공부 방법을 정리했습니다.</p>
           </article>
-          <article class="step">
-            <span class="step-index">STEP 02</span>
-            <div><h3>함께 살펴봅니다</h3><p>가능한 선택지를 검토하고, 궁금한 점과 고려할 사항을 나눕니다.</p></div>
+          <article class="credential-card">
+            <span>2022 · TOUR GUIDE</span>
+            <h3>관광통역안내사</h3>
+            <p>새로운 분야에 도전하며 꾸준히 공부해 취득한 자격입니다.</p>
           </article>
-          <article class="step">
-            <span class="step-index">STEP 03</span>
-            <div><h3>다음 단계를 정합니다</h3><p>필요한 내용을 정리해 상황에 맞는 방향으로 차근차근 진행합니다.</p></div>
+          <article class="credential-card">
+            <span>TAXI DRIVER CERTIFICATE</span>
+            <h3>택시 운전 자격증</h3>
+            <p>직장인 자기계발의 일환으로 취득한 자격증입니다.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="content" id="broker-exam-study">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">BROKER EXAM · STUDY NOTES</p>
+          <h2>공인중개사 시험 합격 수기와 공부 방법</h2>
+          <p>공인중개사 소개와 공부 방법을 32회 초시 동차 합격자의 경험을 바탕으로 정리했습니다.</p>
+        </div>
+        <article class="study-content">
+          <section class="study-section">
+            <h3>공인 중개사 소개, 공부 방법(32회 초시 동차 합격자)</h3>
+            <h4>1. 공인중개사란?</h4>
+            <ol class="study-list">
+              <li>공인중개사는 <a href="https://namu.wiki/w/%ED%86%A0%EC%A7%80">토지</a>와 <a href="https://namu.wiki/w/%EA%B1%B4%EC%B6%95%EB%AC%BC">건축물</a>, 그 밖의 토지의 정착물과 대통령령이 정하는 <a href="https://namu.wiki/w/%EC%9E%AC%EC%82%B0%EA%B6%8C">재산권</a> 및 <a href="https://namu.wiki/w/%EB%AC%BC%EA%B1%B4">물건</a> 등의 중개대상물에 대하여 거래당사자간의 매매ㆍ교환ㆍ임대차 그 밖의 권리의 득실변경에 관한 행위를 수행하는 자격입니다.</li>
+            </ol>
+            <h4>2. 공인중개사 시험은?</h4>
+            <ol class="study-list">
+              <li>시험 과목: 1차(부동산학개론, 민법), 2차(중개사법, 공법, 공시법, 세법)</li>
+              <li>시험일자: 매년 10월 마지막 주 토요일(1년에 1회)</li>
+            </ol>
+            <h4>3. 합격 기준</h4>
+            <ol class="study-list">
+              <li>1차와 2차 각각 과목 평균 60점 이상이면 합격입니다. 단, 한 과목이라도 40점 미만이면 과락입니다.</li>
+              <li>1차에 합격하면 다음 해 1차 시험이 면제됩니다. 2차 시험에도 합격하면 최종 합격입니다.</li>
+            </ol>
+          </section>
+
+          <section class="study-section">
+            <h3>4. 공부 방법</h3>
+            <h4>1) 부동산학개론(본시험 87.5점, 모의고사 80점 중반)</h4>
+            <ul class="study-list">
+              <li>기본서에 내용이 너무 많으므로 기본서에 절대 집착할 필요는 없습니다. 다만 요약서든 합격서든 처음부터 끝까지 한 번 통독하고 이해해야 합니다.</li>
+              <li>공인중개사 시험 과목 중 유일한 비법 과목이고 여러 가지 이론이 많이 나오기 때문에 머릿속에 테크트리가 잘 정리되어 있어야 합니다.</li>
+              <li>개인적으로 32회 시험을 준비할 때 에듀윌로 공부했고 이영방 선생님 강의를 들었습니다. 필기노트(현재는 아마 합격서?)가 간략하게 잘 정리되어 있었습니다.</li>
+              <li>전체 내용을 암기까지 하지는 않더라도 주기적으로 회독해 전체적인 내용에 대한 감각을 머릿속에 잘 정리해 둬야 합니다.</li>
+              <li>계산 문제를 풀기 위한 기본 공식은 반드시 암기해야 합니다. 평균적으로 8~10문제가 출제되며, 매년 나오는 부분과 패턴이 정해져 있으므로 기출문제를 통해 자주 나오는 계산 문제 유형에 익숙해져야 합니다.</li>
+            </ul>
+
+            <h4>2) 민법(본시험 82.5점, 모의고사 70점대 중반~80점대 초반)</h4>
+            <ul class="study-list">
+              <li>개인적으로 가장 부담스러웠던 과목입니다.</li>
+              <li>민법은 이해가 우선이고 암기가 그다음이라고 말하는 사람도 있지만, 개인적으로는 암기가 우선되어야 한다고 봅니다. 문제에 나오는 용어가 비전공자에게는 생소하므로 어느 정도 암기해야 문제의 의미를 이해할 수 있습니다.</li>
+              <li>에듀윌 심정욱 선생님 강의를 들었습니다. 판서 내용을 논점별로 정리해 통째로 암기했고, 전체적으로 암기한 뒤 민법의 전반적인 흐름을 이해할 수 있었던 것 같습니다.</li>
+              <li>판례집은 큰 도움이 되었습니다. 판례라고 해서 거창한 것이 아니라 주요 판례의 결론 중심으로 알면 됩니다. 객관식 문제에서 답을 찾을 때 판례 암기는 가성비가 아주 크다고 봅니다.</li>
+            </ul>
+
+            <h4>3) 중개사법(본시험 90점, 모의고사 80점대)</h4>
+            <ul class="study-list">
+              <li>법 과목이긴 하지만 용어와 내용이 아주 어렵지는 않습니다. 하지만 양이 적은 만큼 반드시 나올 수 있는 부분은 꼭 암기해야 합니다.</li>
+              <li>조문이 적기 때문에 단순 암기를 묻기보다는 문제를 꼬아서 내는 경우가 있습니다. 정확하게 암기하지 않으면 함정에 빠질 수 있습니다.</li>
+              <li>에듀윌 임선정 선생님의 당시 필기노트(현재는 합격서?) 및 암기를 위한 책받침이 많이 도움이 되었습니다.</li>
+              <li>암기가 완벽한 상태에서 문제 풀이를 많이 하고, 모의고사 점수가 어느 정도 오르면 점수가 쉽게 떨어지지는 않습니다.</li>
+              <li>민법과 겹치는 부분이 많기 때문에 동차로 준비하는 것이 훨씬 이득입니다.</li>
+              <li>2차 시험 과목 중 그래도 효자 과목이므로 80점 이상을 받아야 공법에서 점수를 까먹는 것을 만회할 수 있습니다.</li>
+            </ul>
+
+            <h4>4) 공법(본시험 67.5점, 모의고사 60점대)</h4>
+            <ul class="study-list">
+              <li>많은 사람이 어렵다고 하지만, 어렵다기보다는 공법 안의 개별법들이 많아서 전체적인 암기량이 많습니다.</li>
+              <li>일일이 외우는 것보다는 개별법별로 체계를 머릿속에 두고 암기하는 게 효율적입니다.</li>
+              <li>개인적으로 내용을 그림 형식으로 만들어 암기한 것이 큰 효과가 있었습니다.</li>
+            </ul>
+
+            <h4>5) 공시세법(본시험 72.5점, 모의고사 70점대)</h4>
+            <ul class="study-list">
+              <li>실질적으로는 크게 3개 과목이라고 보면 됩니다(지적법 12문제, 등기법 12문제, 세법 16문제).</li>
+              <li>공부하는 양에 비해 40문제이므로 효율적으로 공부하는 것이 가장 중요합니다.</li>
+              <li>지적법이 양이나 난이도로 봤을 때 등기법, 세법보다 점수를 따기 수월하므로 반드시 고득점을 받아야 합니다.</li>
+              <li>세법은 매년 변경되는 사항도 많고, 은근히 암기량과 난이도가 까다로워서 기출 중심이나 세법 교수님이 짚어 주는 내용 중심으로만 공부해야 합니다.</li>
+              <li>김민석 교수님이 정리해 준 암기노트만 달달 외워도 어느 정도 합격점 이상은 나옵니다.</li>
+            </ul>
+          </section>
+        </article>
       </div>
     </section>
 
     <section class="content" id="contact">
       <div class="wrap contact">
         <div>
-          <p class="eyebrow">LET'S TALK</p>
-          <h2>함께할 이야기가 있으신가요?</h2>
-          <p>부동산 관련 상담이나 협업 제안을 남겨 주세요.</p>
+          <p class="eyebrow">LET'S KEEP GROWING</p>
+          <h2>배움과 경험을 함께 나눠요</h2>
+          <p>직장인 자기계발, 영어, 자격증 공부에 관한 이야기를 환영합니다.</p>
         </div>
-        <a class="button primary" href="partnership.html">문의 페이지로 이동 <span aria-hidden="true">&nbsp;↗</span></a>
-      </div>
-    </section>
-
-    <section class="content" id="animal-classifier">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">ANIMAL FACE CLASSIFIER</p>
-          <h2>강아지와 고양이를 구분해요</h2>
-          <p>카메라에 강아지나 고양이 얼굴을 보여 주면 AI가 확률을 표시합니다.</p>
-        </div>
-        <div class="classifier">
-          <div class="classifier-panel">
-            <div id="webcam-container"></div>
-          </div>
-          <div class="classifier-controls">
-            <div class="classifier-actions">
-              <button class="button primary" id="start-camera" type="button">카메라 시작</button>
-              <button class="button secondary" id="stop-camera" type="button" disabled>카메라 끄기</button>
-            </div>
-            <p id="classifier-status" role="status" aria-live="polite">카메라 권한을 허용해 주세요.</p>
-            <div id="label-container"></div>
-          </div>
-        </div>
+        <a class="button primary" href="partnership.html">이야기 나누기 <span aria-hidden="true">&nbsp;↗</span></a>
       </div>
     </section>
 
     <section class="content" id="comments">
       <div class="wrap">
         <div class="section-heading">
-          <p class="eyebrow">COMMENTS</p>
-          <h2>댓글로 이야기를 나눠요</h2>
-          <p>궁금한 점이나 의견을 자유롭게 남겨 주세요.</p>
+          <p class="eyebrow">DISQUS COMMENTS</p>
+          <h2>함께 배우는 이야기를 나눠요</h2>
+          <p>자기계발과 직장 생활에 관한 생각이나 궁금한 점을 남겨 주세요.</p>
         </div>
         <div id="disqus_thread"></div>
         <script>
@@ -549,157 +503,8 @@
   </main>
 
   <footer class="wrap">
-    <span>© 천성원. All rights reserved.</span>
-    <a href="index.html">천성원의 로또 번호 도구</a>
+    <span>© 천성원. 꾸준히 배우고 성장합니다.</span>
+    <a href="#top">페이지 맨 위로 ↑</a>
   </footer>
-  <script>
-    const MODEL_URL = "https://teachablemachine.withgoogle.com/models/LcLUAgomV/";
-    const TENSORFLOW_URL = "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js";
-    const TEACHABLE_MACHINE_URL = "https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js";
-    const CLASS_NAMES_KO = { Cat: "고양이", Dog: "강아지" };
-
-    let model;
-    let webcam;
-    let maxPredictions = 0;
-    let animationFrameId = null;
-    let isRunning = false;
-
-    const startButton = document.getElementById("start-camera");
-    const stopButton = document.getElementById("stop-camera");
-    const webcamContainer = document.getElementById("webcam-container");
-    const labelContainer = document.getElementById("label-container");
-    const classifierStatus = document.getElementById("classifier-status");
-
-    function setStatus(message) {
-      classifierStatus.textContent = message;
-    }
-
-    function loadExternalScript(src) {
-      return new Promise(function (resolve, reject) {
-        const script = document.createElement("script");
-        script.src = src;
-        script.async = true;
-        script.onload = resolve;
-        script.onerror = function () {
-          reject(new Error(`Failed to load script: ${src}`));
-        };
-        document.head.appendChild(script);
-      });
-    }
-
-    async function loadClassifierLibraries() {
-      if (!window.tf) await loadExternalScript(TENSORFLOW_URL);
-      if (!window.tmImage) await loadExternalScript(TEACHABLE_MACHINE_URL);
-    }
-
-    function createPredictionRows(predictions) {
-      labelContainer.replaceChildren();
-      predictions.forEach(() => {
-        const row = document.createElement("div");
-        row.className = "prediction-row";
-
-        const name = document.createElement("span");
-        name.className = "prediction-name";
-
-        const track = document.createElement("div");
-        track.className = "prediction-track";
-        const bar = document.createElement("div");
-        bar.className = "prediction-bar";
-        track.appendChild(bar);
-
-        const percent = document.createElement("span");
-        percent.className = "prediction-percent";
-        row.append(name, track, percent);
-        labelContainer.appendChild(row);
-      });
-    }
-
-    async function loop() {
-      if (!isRunning || !webcam) return;
-      webcam.update();
-      await predict();
-      animationFrameId = window.requestAnimationFrame(loop);
-    }
-
-    async function predict() {
-      if (!model || !webcam) return;
-      const predictions = await model.predict(webcam.canvas);
-
-      predictions.forEach((prediction, index) => {
-        const row = labelContainer.children[index];
-        if (!row) return;
-        const probability = prediction.probability;
-        row.querySelector(".prediction-name").textContent =
-          CLASS_NAMES_KO[prediction.className] || prediction.className;
-        row.querySelector(".prediction-bar").style.width =
-          `${Math.round(probability * 100)}%`;
-        row.querySelector(".prediction-percent").textContent =
-          `${Math.round(probability * 100)}%`;
-      });
-
-      const top = predictions.reduce((best, prediction) =>
-        prediction.probability > best.probability ? prediction : best
-      );
-      setStatus(`판별 결과: ${CLASS_NAMES_KO[top.className] || top.className} · ${Math.round(top.probability * 100)}%`);
-    }
-
-    async function startClassifier() {
-      if (isRunning) return;
-      startButton.disabled = true;
-      setStatus("모델과 카메라를 준비하는 중입니다...");
-
-      try {
-        await loadClassifierLibraries();
-
-        if (!model) {
-          model = await tmImage.load(
-            MODEL_URL + "model.json",
-            MODEL_URL + "metadata.json"
-          );
-          maxPredictions = model.getTotalClasses();
-        }
-
-        if (!webcam) {
-          webcam = new tmImage.Webcam(224, 224, true);
-        }
-
-        await webcam.setup();
-        await webcam.play();
-        isRunning = true;
-        webcamContainer.replaceChildren(webcam.canvas);
-
-        const predictions = Array.from({ length: maxPredictions }, () => ({
-          className: "",
-          probability: 0
-        }));
-        createPredictionRows(predictions);
-        stopButton.disabled = false;
-        setStatus("카메라가 켜졌습니다.");
-        animationFrameId = window.requestAnimationFrame(loop);
-      } catch (error) {
-        console.error(error);
-        setStatus("AI 모델이나 카메라를 준비할 수 없습니다. 네트워크 연결, 카메라 권한, HTTPS 연결을 확인해 주세요.");
-        startButton.disabled = false;
-      }
-    }
-
-    function stopClassifier() {
-      isRunning = false;
-      if (animationFrameId !== null) {
-        window.cancelAnimationFrame(animationFrameId);
-        animationFrameId = null;
-      }
-      if (webcam) webcam.stop();
-      webcam = null;
-      webcamContainer.replaceChildren();
-      labelContainer.replaceChildren();
-      stopButton.disabled = true;
-      startButton.disabled = false;
-      setStatus("카메라가 꺼졌습니다.");
-    }
-
-    startButton.addEventListener("click", startClassifier);
-    stopButton.addEventListener("click", stopClassifier);
-  </script>
 </body>
 </html>
