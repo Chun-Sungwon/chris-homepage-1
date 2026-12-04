@@ -71,14 +71,22 @@ function readXmlTag(xml, tagName) {
   return match ? decodeXml(match[1]).trim() : "";
 }
 
-function parsePage(xml) {
+function parsePage(xml, serviceKey) {
   if (!/<response[\s>]/i.test(xml)) {
     throw new Error("Unexpected XML response from data.go.kr.");
   }
 
   const resultCode = readXmlTag(xml, "resultCode");
+  const resultMessage = readXmlTag(xml, "resultMsg");
   if (resultCode && !["00", "0000", "03"].includes(resultCode)) {
-    throw new Error("data.go.kr returned result code " + resultCode + ".");
+    const safeMessage = resultMessage
+      .split(serviceKey).join("[redacted]")
+      .split(encodeURIComponent(serviceKey)).join("[redacted]")
+      .replace(/[\r\n\t]+/g, " ")
+      .replace(/[^A-Za-z0-9 .:_-]/g, " ")
+      .trim()
+      .slice(0, 120);
+    throw new Error("data.go.kr returned result code " + resultCode + (safeMessage ? ": " + safeMessage : "") + ".");
   }
 
   const records = Array.from(xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi), function (match) {
@@ -165,7 +173,7 @@ async function fetchPage(serviceKey, regionCode, month, pageNo) {
     throw new Error("data.go.kr returned HTTP " + response.status + ".");
   }
 
-  return parsePage(await response.text());
+  return parsePage(await response.text(), serviceKey);
 }
 
 export async function onRequestGet({ request, env }) {
@@ -216,7 +224,7 @@ export async function onRequestGet({ request, env }) {
     }, 200, "public, max-age=300, s-maxage=1800, stale-while-revalidate=3600");
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : "Unknown error";
-    const detail = /^(?:data\.go\.kr returned HTTP \d+\.|data\.go\.kr returned result code [A-Za-z0-9_-]+\.|Unexpected XML response from data\.go\.kr\.)$/.test(errorMessage)
+    const detail = /^(?:data\.go\.kr returned HTTP \d+\.|data\.go\.kr returned result code [A-Za-z0-9_-]+(?:: [A-Za-z0-9 .:_-]{1,120})?\.|Unexpected XML response from data\.go\.kr\.)$/.test(errorMessage)
       ? errorMessage
       : "data.go.kr 연결 오류";
     console.error("Apartment transaction lookup failed:", errorMessage);
