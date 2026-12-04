@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172b">
+  <title>손글씨 숫자 인식</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #f5f7ff;
+      background: #10172b;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 18px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 12% 8%, #5267d044, transparent 38%),
+        radial-gradient(ellipse at 90% 92%, #8b4cc333, transparent 35%),
+        #10172b;
+    }
+
+    button { font: inherit; }
+
+    main {
+      width: min(100%, 900px);
+      padding: clamp(24px, 5vw, 48px);
+      border: 1px solid #ffffff1a;
+      border-radius: 28px;
+      background: #19223aeb;
+      box-shadow: 0 28px 80px #05091480;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #aab8ff;
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: -.04em; }
+    .intro { margin: 12px 0 30px; color: #aab2c6; line-height: 1.65; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(230px, .9fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .draw-panel, .result-panel {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid #ffffff12;
+      border-radius: 20px;
+      background: #0e162a80;
+    }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin: 0 0 14px;
+      font-size: 1rem;
+    }
+
+    .panel-note { color: #8e99b2; font-size: .78rem; font-weight: 450; }
+
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 1;
+      margin: 0 auto;
+      border: 1px solid #394766;
+      border-radius: 14px;
+      background: #080d19;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    button {
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid #536287;
+      border-radius: 11px;
+      color: #f5f7ff;
+      background: #222d4a;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .16s ease, transform .16s ease;
+    }
+
+    button:hover:not(:disabled) { background: #303e63; transform: translateY(-1px); }
+    button:focus-visible { outline: 3px solid #aab8ff; outline-offset: 2px; }
+    button:disabled { cursor: wait; opacity: .58; }
+    .primary { flex: 1; border-color: #8090e8; background: #5366c9; }
+    .primary:hover:not(:disabled) { background: #6579dc; }
+
+    .status {
+      min-height: 1.4em;
+      margin: 13px 0 0;
+      color: #aab8ff;
+      font-size: .82rem;
+      line-height: 1.5;
+    }
+    .status.error { color: #ff9a9a; }
+
+    .result-panel { min-height: 100%; }
+    .result-display {
+      min-height: 164px;
+      display: grid;
+      place-items: center;
+      margin: 0 0 18px;
+      border: 1px dashed #394766;
+      border-radius: 14px;
+      color: #73809c;
+      font-size: .92rem;
+      text-align: center;
+    }
+
+    .prediction { color: #f5f7ff; font-size: 5.5rem; font-weight: 800; line-height: 1; }
+    .confidence { margin-top: 10px; color: #aab8ff; font-size: .88rem; }
+    .ranking { display: grid; gap: 10px; }
+    .rank-row { display: grid; grid-template-columns: 20px 1fr 42px; gap: 10px; align-items: center; font-size: .82rem; }
+    .rank-digit { color: #c8d0e4; font-weight: 750; text-align: center; }
+    .track { height: 7px; overflow: hidden; border-radius: 99px; background: #293451; }
+    .bar { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #6679df, #aab8ff); transition: width .25s ease; }
+    .rank-percent { color: #9da8c0; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .privacy {
+      margin: 22px 0 0;
+      color: #8792aa;
+      font-size: .76rem;
+      line-height: 1.6;
+    }
+
+    a { color: #b6c1ff; }
+
+    @media (max-width: 650px) {
+      body { padding: 16px 12px; }
+      main { padding: 24px 18px; border-radius: 22px; }
+      .workspace { grid-template-columns: 1fr; gap: 16px; }
+      .draw-panel, .result-panel { padding: 16px; }
+      .result-display { min-height: 130px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">On-device handwriting recognition</p>
+    <h1>손글씨 숫자 인식</h1>
+    <p class="intro">아래 칸에 숫자 하나를 써 보세요. 인공지능이 가장 비슷한 숫자를 찾아요.</p>
+
+    <div class="workspace">
+      <section class="draw-panel" aria-labelledby="draw-heading">
+        <h2 class="panel-heading" id="draw-heading">
+          숫자를 써 주세요
+          <span class="panel-note">마우스 · 터치 · 펜</span>
+        </h2>
+        <canvas id="drawing" width="320" height="320" aria-label="숫자를 그리는 입력 칸"></canvas>
+        <div class="button-row">
+          <button class="primary" id="recognize" type="button" disabled>숫자 인식하기</button>
+          <button id="clear" type="button">지우기</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite">인식 모델을 불러오는 중입니다…</p>
+      </section>
+
+      <section class="result-panel" aria-labelledby="result-heading">
+        <h2 class="panel-heading" id="result-heading">인식 결과</h2>
+        <div class="result-display" id="result" aria-live="polite">숫자를 쓰면 결과가 여기에 표시돼요.</div>
+        <div class="ranking" id="ranking" aria-label="다음으로 가능성이 높은 숫자"></div>
+      </section>
+    </div>
+
+    <p class="privacy">
+      그림은 이 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.
+      MNIST 모델 제공: <a href="https://github.com/onnx/models/tree/main/validated/vision/classification/mnist" target="_blank" rel="noreferrer">ONNX Model Zoo</a> (MIT).
+    </p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+  <script>
+    const canvas = document.querySelector("#drawing");
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    const recognizeButton = document.querySelector("#recognize");
+    const clearButton = document.querySelector("#clear");
+    const status = document.querySelector("#status");
+    const result = document.querySelector("#result");
+    const ranking = document.querySelector("#ranking");
+    let session;
+    let drawing = false;
+    let drawn = false;
+    let revision = 0;
+    let recognitionTimer;
+
+    context.fillStyle = "#000";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.strokeStyle = "#fff";
+    context.lineWidth = 22;
+    context.lineCap = "round";
+    context.lineJoin = "round";
+
+    function setStatus(message, isError) {
+      status.textContent = message;
+      status.classList.toggle("error", Boolean(isError));
+    }
+
+    function pointFromEvent(event) {
+      const bounds = canvas.getBoundingClientRect();
+      return {
+        x: (event.clientX - bounds.left) * canvas.width / bounds.width,
+        y: (event.clientY - bounds.top) * canvas.height / bounds.height
+      };
+    }
+
+    canvas.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      canvas.setPointerCapture(event.pointerId);
+      drawing = true;
+      drawn = true;
+      revision += 1;
+      const point = pointFromEvent(event);
+      context.beginPath();
+      context.moveTo(point.x, point.y);
+      context.lineTo(point.x + 0.1, point.y + 0.1);
+      context.stroke();
+    });
+
+    canvas.addEventListener("pointermove", (event) => {
+      if (!drawing) return;
+      const point = pointFromEvent(event);
+      context.lineTo(point.x, point.y);
+      context.stroke();
+    });
+
+    function finishStroke() {
+      if (!drawing) return;
+      drawing = false;
+      context.closePath();
+      window.clearTimeout(recognitionTimer);
+      recognitionTimer = window.setTimeout(() => {
+        if (session && drawn) recognizeDigit();
+      }, 450);
+    }
+
+    canvas.addEventListener("pointerup", finishStroke);
+    canvas.addEventListener("pointercancel", finishStroke);
+
+    function prepareInput() {
+      const { data, width, height } = context.getImageData(0, 0, canvas.width, canvas.height);
+      let left = width;
+      let top = height;
+      let right = -1;
+      let bottom = -1;
+
+      for (let y = 0; y < height; y += 1) {
+        for (let x = 0; x < width; x += 1) {
+          if (data[(y * width + x) * 4] > 35) {
+            left = Math.min(left, x);
+            right = Math.max(right, x);
+            top = Math.min(top, y);
+            bottom = Math.max(bottom, y);
+          }
+        }
+      }
+
+      if (right < left || bottom < top) return null;
+
+      const size = 28;
+      const glyphSize = 20;
+      const scale = glyphSize / Math.max(right - left + 1, bottom - top + 1);
+      const crop = document.createElement("canvas");
+      crop.width = size;
+      crop.height = size;
+      const cropContext = crop.getContext("2d", { willReadFrequently: true });
+      cropContext.fillStyle = "#000";
+      cropContext.fillRect(0, 0, size, size);
+      cropContext.imageSmoothingEnabled = true;
+      cropContext.imageSmoothingQuality = "high";
+      const scaledWidth = (right - left + 1) * scale;
+      const scaledHeight = (bottom - top + 1) * scale;
+      cropContext.drawImage(
+        canvas,
+        left, top, right - left + 1, bottom - top + 1,
+        (size - scaledWidth) / 2, (size - scaledHeight) / 2,
+        scaledWidth, scaledHeight
+      );
+
+      const pixels = cropContext.getImageData(0, 0, size, size);
+      let weight = 0;
+      let centerX = 0;
+      let centerY = 0;
+      for (let y = 0; y < size; y += 1) {
+        for (let x = 0; x < size; x += 1) {
+          const value = pixels.data[(y * size + x) * 4] / 255;
+          weight += value;
+          centerX += x * value;
+          centerY += y * value;
+        }
+      }
+
+      const normalized = document.createElement("canvas");
+      normalized.width = size;
+      normalized.height = size;
+      const normalizedContext = normalized.getContext("2d", { willReadFrequently: true });
+      normalizedContext.fillStyle = "#000";
+      normalizedContext.fillRect(0, 0, size, size);
+      normalizedContext.putImageData(
+        pixels,
+        Math.round(size / 2 - centerX / weight),
+        Math.round(size / 2 - centerY / weight)
+      );
+      const inputPixels = normalizedContext.getImageData(0, 0, size, size).data;
+      const input = new Float32Array(size * size);
+      for (let i = 0; i < input.length; i += 1) {
+        input[i] = inputPixels[i * 4] / 255;
+      }
+      return input;
+    }
+
+    function showPredictions(probabilities) {
+      const topPredictions = Array.from(probabilities, (confidence, digit) => ({ digit, confidence }))
+        .sort((a, b) => b.confidence - a.confidence)
+        .slice(0, 3);
+      const best = topPredictions[0];
+      result.replaceChildren();
+      const display = document.createElement("div");
+      display.className = "prediction";
+      display.textContent = best.digit;
+      const confidence = document.createElement("div");
+      confidence.className = "confidence";
+      confidence.textContent = `확신도 ${Math.round(best.confidence * 100)}%`;
+      result.append(display, confidence);
+      ranking.replaceChildren(...topPredictions.map(({ digit, confidence: value }) => {
+        const row = document.createElement("div");
+        row.className = "rank-row";
+        const digitLabel = document.createElement("span");
+        digitLabel.className = "rank-digit";
+        digitLabel.textContent = digit;
+        const track = document.createElement("span");
+        track.className = "track";
+        const bar = document.createElement("span");
+        bar.className = "bar";
+        bar.style.width = `${Math.round(value * 100)}%`;
+        track.append(bar);
+        const percent = document.createElement("span");
+        percent.className = "rank-percent";
+        percent.textContent = `${Math.round(value * 100)}%`;
+        row.append(digitLabel, track, percent);
+        return row;
+      }));
+      setStatus("인식이 완료됐어요. 다시 쓰면 결과가 자동으로 바뀝니다.", false);
+    }
+
+    async function recognizeDigit() {
+      if (!session) return;
+      const currentRevision = revision;
+      const input = prepareInput();
+      if (!input) {
+        setStatus("먼저 숫자 하나를 써 주세요.", false);
+        return;
+      }
+
+      recognizeButton.disabled = true;
+      setStatus("숫자를 인식하고 있습니다…", false);
+      try {
+        const tensor = new ort.Tensor("float32", input, [1, 1, 28, 28]);
+        const outputs = await session.run({ [session.inputNames[0]]: tensor });
+        if (currentRevision !== revision) return;
+
+        const logits = outputs[session.outputNames[0]].data;
+        const maxLogit = Math.max(...logits);
+        const exponentials = Array.from(logits, (value) => Math.exp(value - maxLogit));
+        const total = exponentials.reduce((sum, value) => sum + value, 0);
+        showPredictions(exponentials.map((value) => value / total));
+      } catch (error) {
+        setStatus(`인식에 실패했습니다: ${error.message}`, true);
+      } finally {
+        recognizeButton.disabled = false;
+      }
+    }
+
+    recognizeButton.addEventListener("click", recognizeDigit);
+
+    clearButton.addEventListener("click", () => {
+      revision += 1;
+      drawn = false;
+      drawing = false;
+      window.clearTimeout(recognitionTimer);
+      context.fillStyle = "#000";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      result.textContent = "숫자를 쓰면 결과가 여기에 표시돼요.";
+      ranking.replaceChildren();
+      setStatus(session ? "숫자 하나를 써 주세요." : "인식 모델을 불러오는 중입니다…", false);
+    });
+
+    async function loadModel() {
+      try {
+        if (!window.ort) throw new Error("인식 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.");
+        ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+        ort.env.wasm.numThreads = 1;
+        session = await ort.InferenceSession.create("./assets/mnist-8.onnx", {
+          executionProviders: ["wasm"]
+        });
+        recognizeButton.disabled = false;
+        setStatus("준비됐어요. 숫자를 써 보세요.", false);
+        if (drawn) recognizeDigit();
+      } catch (error) {
+        setStatus(`모델을 불러오지 못했습니다: ${error.message}`, true);
+      }
+    }
+
+    loadModel();
+  </script>
+</body>
+</html>
