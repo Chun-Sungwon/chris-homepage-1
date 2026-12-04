@@ -39,6 +39,7 @@ function jsonResponse(data, status, cacheControl = "no-store") {
     headers: {
       "Cache-Control": cacheControl,
       "Content-Type": "application/json; charset=utf-8",
+      "Access-Control-Allow-Origin": "*",
       "X-Content-Type-Options": "nosniff",
     },
   });

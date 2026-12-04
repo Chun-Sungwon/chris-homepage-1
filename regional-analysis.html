@@ -358,6 +358,9 @@
     const rowsElement = document.getElementById("transaction-rows");
     const captionElement = document.getElementById("transaction-caption");
     const analysisElement = document.getElementById("transaction-analysis");
+    const apiBaseUrl = window.location.hostname === "chris-homepage-1.pages.dev"
+      ? ""
+      : "https://chris-homepage-1.pages.dev";
     let activeRequest;
 
     function setDefaultMonth() {
@@ -442,7 +445,7 @@
           regionCode: regionSelect.value,
           month: month,
         });
-        const response = await fetch("/api/apt-trades?" + query.toString(), {
+        const response = await fetch(apiBaseUrl + "/api/apt-trades?" + query.toString(), {
           headers: { Accept: "application/json" },
           signal: controller.signal,
         });

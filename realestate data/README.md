@@ -10,6 +10,8 @@
 
 로컬에서 Pages 개발 서버를 사용할 때는 프로젝트 환경 변수로 같은 이름의 서비스 키를 설정해야 합니다. 키를 HTML, JavaScript, Git에 직접 넣지 마세요.
 
+`regional-analysis.html` 파일을 직접 열거나 Live Server로 미리보기하면 배포된 Pages API를 호출합니다. 따라서 인터넷 연결이 필요하며, API 키는 로컬 브라우저에 전달되지 않습니다.
+
 ## 호출 방법
 
 ```text
