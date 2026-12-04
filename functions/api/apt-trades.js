@@ -164,10 +164,19 @@ async function fetchPage(serviceKey, regionCode, month, pageNo) {
   url.searchParams.set("pageNo", String(pageNo));
   url.searchParams.set("numOfRows", String(PAGE_SIZE));
 
-  const response = await fetch(url, {
-    headers: { Accept: "application/xml, text/xml" },
-    signal: AbortSignal.timeout(15000),
-  });
+  let response;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      response = await fetch(url, {
+        headers: { Accept: "application/xml, text/xml" },
+        signal: AbortSignal.timeout(15000),
+      });
+      break;
+    } catch (error) {
+      if (attempt === 1 || !(error instanceof TypeError)) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 300));
+    }
+  }
 
   if (!response.ok) {
     throw new Error("data.go.kr returned HTTP " + response.status + ".");
@@ -226,7 +235,11 @@ export async function onRequestGet({ request, env }) {
     const errorMessage = error instanceof Error ? error.message : "Unknown error";
     const detail = /^(?:data\.go\.kr returned HTTP \d+\.|data\.go\.kr returned result code [A-Za-z0-9_-]+(?:: [A-Za-z0-9 .:_-]{1,120})?\.|Unexpected XML response from data\.go\.kr\.)$/.test(errorMessage)
       ? errorMessage
-      : "data.go.kr 연결 오류";
+      : error instanceof Error && error.name === "TimeoutError"
+        ? "data.go.kr 응답 시간 초과"
+        : error instanceof TypeError
+          ? "data.go.kr 네트워크 연결 실패"
+          : "data.go.kr 연결 오류";
     console.error("Apartment transaction lookup failed:", errorMessage);
     return jsonResponse({
       error: "공공데이터 조회에 실패했습니다. 잠시 후 다시 시도해 주세요.",
