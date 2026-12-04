@@ -78,7 +78,7 @@ function parsePage(xml, serviceKey) {
 
   const resultCode = readXmlTag(xml, "resultCode");
   const resultMessage = readXmlTag(xml, "resultMsg");
-  if (resultCode && !["00", "0000", "03"].includes(resultCode)) {
+  if (resultCode && !["00", "000", "0000", "03"].includes(resultCode)) {
     const safeMessage = resultMessage
       .split(serviceKey).join("[redacted]")
       .split(encodeURIComponent(serviceKey)).join("[redacted]")
