@@ -215,7 +215,14 @@ export async function onRequestGet({ request, env }) {
       records,
     }, 200, "public, max-age=300, s-maxage=1800, stale-while-revalidate=3600");
   } catch (error) {
-    console.error("Apartment transaction lookup failed:", error instanceof Error ? error.message : "Unknown error");
-    return jsonResponse({ error: "공공데이터 조회에 실패했습니다. 잠시 후 다시 시도해 주세요." }, 502);
+    const errorMessage = error instanceof Error ? error.message : "Unknown error";
+    const detail = /^(?:data\.go\.kr returned HTTP \d+\.|data\.go\.kr returned result code [A-Za-z0-9_-]+\.|Unexpected XML response from data\.go\.kr\.)$/.test(errorMessage)
+      ? errorMessage
+      : "data.go.kr 연결 오류";
+    console.error("Apartment transaction lookup failed:", errorMessage);
+    return jsonResponse({
+      error: "공공데이터 조회에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+      detail,
+    }, 502);
   }
 }

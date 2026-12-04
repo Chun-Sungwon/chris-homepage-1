@@ -448,7 +448,9 @@
         });
         const data = await response.json();
         if (!response.ok) {
-          throw new Error(data.error || "실거래 자료를 불러오지 못했습니다.");
+          throw new Error(data.error
+            ? data.error + (data.detail ? " (" + data.detail + ")" : "")
+            : "실거래 자료를 불러오지 못했습니다.");
         }
         if (activeRequest !== controller) return;
         renderRecords(data);
