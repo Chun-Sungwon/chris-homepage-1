@@ -121,6 +121,51 @@
     }
     .detail-card h2 { margin: 0 0 10px; font-size: 28px; letter-spacing: -.04em; }
     .detail-card p { margin: 0; color: var(--muted); line-height: 1.85; word-break: keep-all; }
+    .transaction-intro { margin-bottom: 20px !important; }
+    .transaction-controls {
+      display: flex;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0 16px;
+    }
+    .transaction-controls label { display: grid; gap: 7px; color: var(--muted); font-size: 13px; font-weight: 750; }
+    .transaction-controls select, .transaction-controls input, .transaction-controls button {
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: #f7f8fc;
+      background: rgba(255, 255, 255, .06);
+      font: inherit;
+    }
+    .transaction-controls select { min-width: 190px; }
+    .transaction-controls option { color: #20243a; }
+    .transaction-controls input { color-scheme: dark; }
+    .transaction-controls button {
+      border-color: transparent;
+      color: #20243a;
+      background: linear-gradient(135deg, #ffe990, #ffc94d);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .transaction-controls button:disabled { cursor: wait; opacity: .7; }
+    .transaction-controls select:focus-visible, .transaction-controls input:focus-visible,
+    .transaction-controls button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .analysis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 20px 0; }
+    .analysis-grid[hidden] { display: none; }
+    .analysis-card { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .04); }
+    .analysis-card dt { color: var(--muted); font-size: 12px; }
+    .analysis-card dd { margin: 8px 0 0; color: #fff; font-size: 20px; font-weight: 850; }
+    .transaction-status { min-height: 1.8em; margin: 0 0 12px !important; color: var(--muted); font-size: 14px; }
+    .transaction-table-wrap { overflow-x: auto; }
+    .transaction-table { width: 100%; border-collapse: collapse; color: var(--muted); font-size: 13px; text-align: left; }
+    .transaction-table caption { padding: 0 0 10px; color: var(--muted); text-align: left; }
+    .transaction-table th, .transaction-table td { padding: 11px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .transaction-table th { color: #fff; font-weight: 800; }
+    .transaction-table td:last-child, .transaction-table th:last-child { text-align: right; }
+    .transaction-source { margin-top: 18px !important; font-size: 12px; }
+    .transaction-source a { color: var(--accent); }
 
     .back-link {
       display: inline-flex;
@@ -176,6 +221,7 @@
     <a class="brand" href="Chris_homepage.html" aria-label="천성원 홈">CHUN <span>·</span> 천성원</a>
     <nav aria-label="지역별 분석 메뉴">
       <a href="Chris_homepage.html">홈으로</a>
+      <a href="#transactions">실거래가</a>
       <a href="#goyang">고양시</a>
       <a href="#seoul">서울시</a>
     </nav>
@@ -211,6 +257,78 @@
         </div>
 
         <div class="details">
+          <article class="detail-card" id="transactions">
+            <h2>아파트 매매 실거래가</h2>
+            <p class="transaction-intro">국토교통부 공공데이터를 불러옵니다. 지역과 계약 월을 선택하면 해당 지역의 신고된 거래 내역을 확인할 수 있습니다. 신고·공개 시점에 따라 최신 계약이 아직 조회되지 않을 수 있습니다.</p>
+            <div class="transaction-controls">
+              <label for="transaction-region">지역
+                <select id="transaction-region">
+                  <optgroup label="고양시">
+                    <option value="41281" selected>덕양구</option>
+                    <option value="41285">일산동구</option>
+                    <option value="41287">일산서구</option>
+                  </optgroup>
+                  <optgroup label="서울시">
+                    <option value="11110">종로구</option>
+                    <option value="11140">중구</option>
+                    <option value="11170">용산구</option>
+                    <option value="11200">성동구</option>
+                    <option value="11215">광진구</option>
+                    <option value="11230">동대문구</option>
+                    <option value="11260">중랑구</option>
+                    <option value="11290">성북구</option>
+                    <option value="11305">강북구</option>
+                    <option value="11320">도봉구</option>
+                    <option value="11350">노원구</option>
+                    <option value="11380">은평구</option>
+                    <option value="11410">서대문구</option>
+                    <option value="11440">마포구</option>
+                    <option value="11470">양천구</option>
+                    <option value="11500">강서구</option>
+                    <option value="11530">구로구</option>
+                    <option value="11545">금천구</option>
+                    <option value="11560">영등포구</option>
+                    <option value="11590">동작구</option>
+                    <option value="11620">관악구</option>
+                    <option value="11650">서초구</option>
+                    <option value="11680">강남구</option>
+                    <option value="11710">송파구</option>
+                    <option value="11740">강동구</option>
+                  </optgroup>
+                </select>
+              </label>
+              <label for="transaction-month">계약 월
+                <input id="transaction-month" type="month" required>
+              </label>
+              <button id="transaction-refresh" type="button">다시 조회</button>
+            </div>
+            <dl class="analysis-grid" id="transaction-analysis" aria-label="실거래 분석 요약" hidden>
+              <div class="analysis-card"><dt>거래 건수</dt><dd id="analysis-count">—</dd></div>
+              <div class="analysis-card"><dt>아파트 단지 수</dt><dd id="analysis-apartments">—</dd></div>
+              <div class="analysis-card"><dt>평균 거래금액</dt><dd id="analysis-average">—</dd></div>
+              <div class="analysis-card"><dt>중앙 거래금액</dt><dd id="analysis-median">—</dd></div>
+              <div class="analysis-card"><dt>평균 ㎡당 거래금액</dt><dd id="analysis-unit-price">—</dd></div>
+            </dl>
+            <p class="transaction-status" id="transaction-status" role="status" aria-live="polite">실거래 자료를 불러오는 중입니다.</p>
+            <div class="transaction-table-wrap" id="transaction-results" hidden>
+              <table class="transaction-table">
+                <caption id="transaction-caption">아파트 매매 실거래 목록</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">계약일</th>
+                    <th scope="col">아파트</th>
+                    <th scope="col">법정동·지번</th>
+                    <th scope="col">전용면적</th>
+                    <th scope="col">층</th>
+                    <th scope="col">거래금액</th>
+                  </tr>
+                </thead>
+                <tbody id="transaction-rows"></tbody>
+              </table>
+            </div>
+            <p class="transaction-source">출처: <a href="https://www.data.go.kr/data/15126469/openapi.do" target="_blank" rel="noopener noreferrer">국토교통부 아파트 매매 실거래가 공개 자료</a> · 거래 신고 및 자료 갱신 시점에 따라 내용이 달라질 수 있습니다.</p>
+          </article>
+
           <article class="detail-card" id="goyang">
             <h2>고양시 분석</h2>
             <p>일산신도시, 덕양구, 삼송·창릉·향동 등 생활권의 입지 특성과 공급 계획을 구분해 확인합니다. 대상 지역의 재건축·재개발 가능성보다 우선 교통, 학군, 생활 인프라, 매수 목적과 예산을 기준으로 물건을 비교하는 것이 중요합니다.</p>
@@ -231,5 +349,127 @@
     <span>© 천성원. All rights reserved.</span>
     <a href="Chris_homepage.html">천성원 홈페이지</a>
   </footer>
+  <script>
+    const regionSelect = document.getElementById("transaction-region");
+    const monthInput = document.getElementById("transaction-month");
+    const refreshButton = document.getElementById("transaction-refresh");
+    const statusElement = document.getElementById("transaction-status");
+    const resultsElement = document.getElementById("transaction-results");
+    const rowsElement = document.getElementById("transaction-rows");
+    const captionElement = document.getElementById("transaction-caption");
+    const analysisElement = document.getElementById("transaction-analysis");
+    let activeRequest;
+
+    function setDefaultMonth() {
+      const currentMonth = new Date();
+      monthInput.max = currentMonth.getFullYear() + "-" + String(currentMonth.getMonth() + 1).padStart(2, "0");
+      const previousMonth = new Date();
+      previousMonth.setDate(1);
+      previousMonth.setMonth(previousMonth.getMonth() - 1);
+      monthInput.value = previousMonth.getFullYear() + "-" + String(previousMonth.getMonth() + 1).padStart(2, "0");
+    }
+
+    function addCell(row, value) {
+      const cell = document.createElement("td");
+      cell.textContent = value || "—";
+      row.appendChild(cell);
+    }
+
+    function formatAmount(amount) {
+      const numericAmount = Number(String(amount || "").replace(/,/g, "").trim());
+      return Number.isFinite(numericAmount) && numericAmount > 0
+        ? numericAmount.toLocaleString("ko-KR") + "만원"
+        : amount || "—";
+    }
+
+    function renderAnalysis(analysis) {
+      document.getElementById("analysis-count").textContent = analysis.transactionCount.toLocaleString("ko-KR") + "건";
+      document.getElementById("analysis-apartments").textContent = analysis.apartmentCount.toLocaleString("ko-KR") + "개";
+      document.getElementById("analysis-average").textContent = analysis.averageAmount === null
+        ? "—"
+        : analysis.averageAmount.toLocaleString("ko-KR") + "만원";
+      document.getElementById("analysis-median").textContent = analysis.medianAmount === null
+        ? "—"
+        : analysis.medianAmount.toLocaleString("ko-KR") + "만원";
+      document.getElementById("analysis-unit-price").textContent = analysis.averageUnitPrice === null
+        ? "—"
+        : analysis.averageUnitPrice.toLocaleString("ko-KR") + "만원/㎡";
+      analysisElement.hidden = false;
+    }
+
+    function renderRecords(data) {
+      rowsElement.replaceChildren();
+      captionElement.textContent = data.region + " · " + data.month.slice(0, 4) + "년 " + Number(data.month.slice(4)) + "월 · " + data.totalCount.toLocaleString("ko-KR") + "건";
+      renderAnalysis(data.analysis);
+      const sortedRecords = data.records.slice().sort(function (left, right) {
+        return Number(right.dealDay || 0) - Number(left.dealDay || 0);
+      });
+
+      for (const record of sortedRecords) {
+        const row = document.createElement("tr");
+        addCell(row, record.dealYear + "-" + String(record.dealMonth || "").padStart(2, "0") + "-" + String(record.dealDay || "").padStart(2, "0"));
+        addCell(row, record.apartment);
+        addCell(row, [record.legalDong, record.lotNumber].filter(Boolean).join(" "));
+        addCell(row, record.area ? record.area + "㎡" : "");
+        addCell(row, record.floor ? record.floor + "층" : "");
+        addCell(row, formatAmount(record.amount));
+        rowsElement.appendChild(row);
+      }
+
+      resultsElement.hidden = data.records.length === 0;
+      statusElement.textContent = data.records.length
+        ? "총 " + data.totalCount.toLocaleString("ko-KR") + "건의 실거래 자료를 불러왔습니다."
+        : "해당 지역과 계약 월에 조회된 거래가 없습니다.";
+    }
+
+    async function loadTransactions() {
+      if (activeRequest) activeRequest.abort();
+      const controller = new AbortController();
+      activeRequest = controller;
+      refreshButton.disabled = true;
+      resultsElement.hidden = true;
+      analysisElement.hidden = true;
+      rowsElement.replaceChildren();
+      statusElement.textContent = "실거래 자료를 불러오는 중입니다.";
+
+      try {
+        const month = monthInput.value.replace("-", "");
+        if (!/^\d{6}$/.test(month)) {
+          throw new Error("조회할 계약 월을 선택해 주세요.");
+        }
+
+        const query = new URLSearchParams({
+          regionCode: regionSelect.value,
+          month: month,
+        });
+        const response = await fetch("/api/apt-trades?" + query.toString(), {
+          headers: { Accept: "application/json" },
+          signal: controller.signal,
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || "실거래 자료를 불러오지 못했습니다.");
+        }
+        if (activeRequest !== controller) return;
+        renderRecords(data);
+      } catch (error) {
+        if (error && error.name !== "AbortError" && activeRequest === controller) {
+          statusElement.textContent = error instanceof Error
+            ? error.message
+            : "실거래 자료를 불러오지 못했습니다.";
+        }
+      } finally {
+        if (activeRequest === controller) {
+          refreshButton.disabled = false;
+        }
+      }
+    }
+
+    setDefaultMonth();
+    refreshButton.addEventListener("click", loadTransactions);
+    regionSelect.addEventListener("change", loadTransactions);
+    monthInput.addEventListener("change", loadTransactions);
+    loadTransactions();
+  </script>
 </body>
 </html>
