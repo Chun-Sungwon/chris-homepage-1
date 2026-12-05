@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10172b">
+  <meta name="description" content="AI 공부 내용과 배운 점을 기록하고 정리하는 나만의 학습 메모장">
+  <title>AI 공부 메모장</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #f7f8fc;
+      background: #10172b;
+      font-synthesis: none;
+      --page: #10172b;
+      --panel: rgba(25, 34, 58, .86);
+      --panel-soft: rgba(255, 255, 255, .035);
+      --line: rgba(255, 255, 255, .1);
+      --text: #f7f8fc;
+      --muted: #aab2c6;
+      --accent: #ffe27a;
+      --accent-ink: #20243a;
+      --input: #151e35;
+      --danger: #ff9a9a;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-width: 320px; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(80, 107, 230, .17), transparent 38rem),
+        radial-gradient(ellipse at 95% 85%, rgba(139, 76, 195, .13), transparent 34rem),
+        var(--page);
+      color: var(--text);
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { color: #fff; font-size: 15px; font-weight: 850; text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .home-link { color: var(--muted); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .home-link:hover { color: #fff; }
+
+    main { padding: 54px 0 76px; }
+    .intro { margin-bottom: 30px; }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .16em;
+    }
+    h1 { margin: 0; font-size: clamp(32px, 6vw, 48px); letter-spacing: -.06em; }
+    .subtitle { margin: 12px 0 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+
+    .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 30px; }
+    .stat {
+      min-width: 130px;
+      padding: 14px 17px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel-soft);
+    }
+    .stat strong { display: block; color: var(--accent); font-size: 21px; letter-spacing: -.04em; }
+    .stat span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+
+    .layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+    .panel {
+      padding: clamp(20px, 3vw, 28px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--panel);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, .15);
+    }
+    .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    h2 { margin: 0; font-size: 19px; letter-spacing: -.04em; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    label { color: #dce1ed; font-size: 12px; font-weight: 750; }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 11px;
+      background: var(--input);
+      color: var(--text);
+    }
+    input, select { min-height: 44px; padding: 0 12px; }
+    textarea { min-height: 150px; padding: 12px; line-height: 1.7; resize: vertical; }
+    input::placeholder, textarea::placeholder { color: #7f8aa2; }
+    .hint { margin: -1px 0 0; color: #8994ab; font-size: 11px; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 17px; }
+    .button {
+      min-height: 42px;
+      padding: 0 15px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(255, 255, 255, .055);
+      color: #e6e9f2;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .16s ease, filter .16s ease;
+    }
+    .button:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .button.primary { border-color: transparent; background: linear-gradient(135deg, #ffe990, #ffc94d); color: var(--accent-ink); }
+    .button.danger { color: var(--danger); }
+    .button.small { min-height: 34px; padding: 0 10px; font-size: 12px; }
+    .status { min-height: 20px; margin: 12px 0 0; color: var(--accent); font-size: 12px; }
+
+    .list-toolbar { display: flex; gap: 9px; margin-bottom: 15px; }
+    .list-toolbar input { flex: 1; min-width: 0; }
+    .list-toolbar select { width: 135px; }
+    .notes { display: grid; gap: 11px; }
+    .note {
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--panel-soft);
+    }
+    .note-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .note-title { margin: 0; font-size: 16px; line-height: 1.45; letter-spacing: -.025em; overflow-wrap: anywhere; }
+    .category {
+      display: inline-flex;
+      flex: 0 0 auto;
+      padding: 5px 9px;
+      border: 1px solid rgba(255, 226, 122, .18);
+      border-radius: 999px;
+      background: rgba(255, 226, 122, .08);
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .note-meta { margin: 8px 0 0; color: #8994ab; font-size: 11px; }
+    .note-content {
+      margin: 12px 0 0;
+      color: #d0d6e4;
+      font-size: 13px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .note-actions { display: flex; justify-content: flex-end; gap: 7px; margin-top: 13px; }
+    .empty {
+      padding: 38px 18px;
+      border: 1px dashed rgba(255, 255, 255, .16);
+      border-radius: 15px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+      text-align: center;
+    }
+    .backup-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+      main { padding-top: 38px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .topbar { min-height: 64px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .list-toolbar { flex-direction: column; }
+      .list-toolbar select { width: 100%; }
+      .note-top { flex-direction: column-reverse; gap: 8px; }
+      .stat { min-width: 0; flex: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="Chris_homepage.html">CHRIS<span>.</span>LOG</a>
+    <a class="home-link" href="Chris_homepage.html">홈페이지로 돌아가기 ↗</a>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="pageTitle">
+      <p class="eyebrow">PERSONAL LEARNING JOURNAL</p>
+      <h1 id="pageTitle">AI 공부 메모장</h1>
+      <p class="subtitle">새로 배운 것과 직접 해본 내용을 차곡차곡 기록해 보세요.<br>메모는 현재 브라우저에 자동으로 저장됩니다.</p>
+      <div class="stats" aria-label="학습 기록 통계">
+        <div class="stat"><strong id="totalCount">0</strong><span>전체 기록</span></div>
+        <div class="stat"><strong id="monthCount">0</strong><span>이번 달 기록</span></div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="formTitle">
+        <div class="panel-heading">
+          <h2 id="formTitle">새 공부 기록</h2>
+        </div>
+        <form id="memoForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="memoDate">공부한 날짜</label>
+              <input id="memoDate" name="date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="memoCategory">분류</label>
+              <select id="memoCategory" name="category">
+                <option>AI 기초</option>
+                <option>머신러닝</option>
+                <option>딥러닝</option>
+                <option>생성형 AI</option>
+                <option>프롬프트</option>
+                <option>실습·프로젝트</option>
+                <option>기타</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="memoTitle">오늘의 주제</label>
+              <input id="memoTitle" name="title" type="text" maxlength="120" placeholder="예: 신경망의 역전파 이해하기" required>
+            </div>
+            <div class="field full">
+              <label for="memoContent">공부 내용과 배운 점</label>
+              <textarea id="memoContent" name="content" maxlength="10000" placeholder="무엇을 공부했나요? 기억할 개념, 실습 결과, 다음에 더 알아볼 내용을 적어 보세요." required></textarea>
+              <p class="hint">최대 10,000자 · 줄바꿈을 포함해 저장됩니다.</p>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="button primary" id="saveButton" type="submit">기록 저장</button>
+            <button class="button" id="cancelEdit" type="button" hidden>수정 취소</button>
+          </div>
+          <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="listTitle">
+        <div class="panel-heading">
+          <h2 id="listTitle">나의 공부 기록</h2>
+        </div>
+        <div class="list-toolbar">
+          <label class="visually-hidden" for="searchInput">기록 검색</label>
+          <input id="searchInput" type="search" placeholder="주제나 내용 검색">
+          <label class="visually-hidden" for="filterCategory">분류 선택</label>
+          <select id="filterCategory">
+            <option value="">모든 분류</option>
+            <option>AI 기초</option>
+            <option>머신러닝</option>
+            <option>딥러닝</option>
+            <option>생성형 AI</option>
+            <option>프롬프트</option>
+            <option>실습·프로젝트</option>
+            <option>기타</option>
+          </select>
+        </div>
+        <div class="notes" id="notesList" aria-live="polite"></div>
+        <div class="backup-row">
+          <button class="button small" id="exportButton" type="button">JSON 백업 내보내기</button>
+          <button class="button small" id="importButton" type="button">백업 가져오기</button>
+          <input class="visually-hidden" id="importFile" type="file" accept=".json,application/json">
+        </div>
+        <p class="hint">기록은 이 브라우저에만 저장됩니다. 다른 기기에서 보려면 백업 파일을 내보내세요.</p>
+        <p class="status" id="listStatus" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "ai-study-memos-v1";
+    const form = document.getElementById("memoForm");
+    const dateInput = document.getElementById("memoDate");
+    const titleInput = document.getElementById("memoTitle");
+    const categoryInput = document.getElementById("memoCategory");
+    const contentInput = document.getElementById("memoContent");
+    const formStatus = document.getElementById("formStatus");
+    const listStatus = document.getElementById("listStatus");
+    const notesList = document.getElementById("notesList");
+    const searchInput = document.getElementById("searchInput");
+    const filterCategory = document.getElementById("filterCategory");
+    const saveButton = document.getElementById("saveButton");
+    const cancelEditButton = document.getElementById("cancelEdit");
+    let memos = [];
+    let editingId = null;
+    let storageAvailable = true;
+
+    function showDate(date) {
+      const parts = date.split("-");
+      return parts.length === 3 ? `${parts[0]}.${parts[1]}.${parts[2]}` : date;
+    }
+
+    function getLocalDateValue() {
+      const now = new Date();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      return `${now.getFullYear()}-${month}-${day}`;
+    }
+
+    function setFormMode(isEditing) {
+      document.getElementById("formTitle").textContent = isEditing ? "공부 기록 수정" : "새 공부 기록";
+      saveButton.textContent = isEditing ? "수정 내용 저장" : "기록 저장";
+      cancelEditButton.hidden = !isEditing;
+    }
+
+    function persistMemos() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(memos));
+        storageAvailable = true;
+        return true;
+      } catch (error) {
+        storageAvailable = false;
+        formStatus.textContent = "브라우저 저장 공간에 기록하지 못했습니다. 백업을 내려받아 보관해 주세요.";
+        listStatus.textContent = "저장 실패: 브라우저 저장 공간을 확인해 주세요.";
+        return false;
+      }
+    }
+
+    function updateStats() {
+      const now = new Date();
+      const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      document.getElementById("totalCount").textContent = memos.length;
+      document.getElementById("monthCount").textContent = memos.filter((memo) => memo.date.startsWith(month)).length;
+    }
+
+    function renderMemos() {
+      const query = searchInput.value.trim().toLocaleLowerCase("ko");
+      const category = filterCategory.value;
+      const filtered = memos
+        .filter((memo) => !category || memo.category === category)
+        .filter((memo) => !query || `${memo.title}\n${memo.content}\n${memo.category}`.toLocaleLowerCase("ko").includes(query))
+        .sort((a, b) => b.date.localeCompare(a.date) || b.updatedAt.localeCompare(a.updatedAt));
+
+      notesList.replaceChildren();
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = memos.length === 0
+          ? "아직 공부 기록이 없어요. 왼쪽에서 첫 메모를 남겨 보세요."
+          : "검색 결과가 없어요. 검색어나 분류를 바꿔 보세요.";
+        notesList.appendChild(empty);
+      }
+
+      filtered.forEach((memo) => {
+        const article = document.createElement("article");
+        article.className = "note";
+        const top = document.createElement("div");
+        top.className = "note-top";
+        const title = document.createElement("h3");
+        title.className = "note-title";
+        title.textContent = memo.title;
+        const categoryLabel = document.createElement("span");
+        categoryLabel.className = "category";
+        categoryLabel.textContent = memo.category;
+        top.append(title, categoryLabel);
+
+        const meta = document.createElement("p");
+        meta.className = "note-meta";
+        meta.textContent = `${showDate(memo.date)} · ${memo.createdAt !== memo.updatedAt ? "수정됨" : "기록함"}`;
+        const content = document.createElement("p");
+        content.className = "note-content";
+        content.textContent = memo.content;
+
+        const actions = document.createElement("div");
+        actions.className = "note-actions";
+        const editButton = document.createElement("button");
+        editButton.className = "button small";
+        editButton.type = "button";
+        editButton.textContent = "수정";
+        editButton.setAttribute("aria-label", `${memo.title} 수정`);
+        editButton.addEventListener("click", () => beginEdit(memo.id));
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "button small danger";
+        deleteButton.type = "button";
+        deleteButton.textContent = "삭제";
+        deleteButton.setAttribute("aria-label", `${memo.title} 삭제`);
+        deleteButton.addEventListener("click", () => deleteMemo(memo.id));
+        actions.append(editButton, deleteButton);
+        article.append(top, meta, content, actions);
+        notesList.appendChild(article);
+      });
+      updateStats();
+    }
+
+    function resetForm() {
+      form.reset();
+      dateInput.value = getLocalDateValue();
+      editingId = null;
+      setFormMode(false);
+    }
+
+    function beginEdit(id) {
+      const memo = memos.find((item) => item.id === id);
+      if (!memo) return;
+      editingId = id;
+      dateInput.value = memo.date;
+      titleInput.value = memo.title;
+      categoryInput.value = memo.category;
+      contentInput.value = memo.content;
+      formStatus.textContent = "내용을 수정한 뒤 저장해 주세요.";
+      setFormMode(true);
+      titleInput.focus();
+    }
+
+    function deleteMemo(id) {
+      const memo = memos.find((item) => item.id === id);
+      if (!memo || !window.confirm(`"${memo.title}" 기록을 삭제할까요?`)) return;
+      memos = memos.filter((item) => item.id !== id);
+      if (editingId === id) {
+        resetForm();
+        formStatus.textContent = "기록을 삭제했습니다.";
+      }
+      persistMemos();
+      renderMemos();
+      if (storageAvailable) listStatus.textContent = "기록을 삭제했습니다.";
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const now = new Date().toISOString();
+      const existing = editingId ? memos.find((item) => item.id === editingId) : null;
+      const memo = {
+        id: existing ? existing.id : (window.crypto && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`),
+        date: dateInput.value,
+        title: titleInput.value.trim(),
+        category: categoryInput.value,
+        content: contentInput.value.trim(),
+        createdAt: existing ? existing.createdAt : now,
+        updatedAt: now
+      };
+      if (!memo.title || !memo.content || !memo.date) {
+        formStatus.textContent = "날짜, 주제, 공부 내용을 모두 입력해 주세요.";
+        return;
+      }
+      if (existing) {
+        memos = memos.map((item) => item.id === editingId ? memo : item);
+      } else {
+        memos.push(memo);
+      }
+      const saved = persistMemos();
+      resetForm();
+      formStatus.textContent = saved ? (existing ? "수정 내용을 저장했습니다." : "새 공부 기록을 저장했습니다.") : formStatus.textContent;
+      renderMemos();
+    });
+
+    cancelEditButton.addEventListener("click", () => {
+      resetForm();
+      formStatus.textContent = "수정을 취소했습니다.";
+    });
+    searchInput.addEventListener("input", renderMemos);
+    filterCategory.addEventListener("change", renderMemos);
+
+    document.getElementById("exportButton").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ version: 1, memos }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `ai-study-memos-${new Date().toISOString().slice(0, 10)}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+      listStatus.textContent = "백업 파일을 내려받았습니다.";
+    });
+
+    document.getElementById("importButton").addEventListener("click", () => {
+      document.getElementById("importFile").click();
+    });
+
+    document.getElementById("importFile").addEventListener("change", async (event) => {
+      const file = event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const imported = Array.isArray(parsed) ? parsed : parsed.memos;
+        const valid = Array.isArray(imported) && imported.every((memo) =>
+          memo && typeof memo.id === "string" && typeof memo.date === "string" &&
+          typeof memo.title === "string" && typeof memo.category === "string" &&
+          typeof memo.content === "string"
+        );
+        if (!valid) throw new Error("올바른 AI 공부 메모 백업 파일이 아닙니다.");
+        if (!window.confirm(`백업의 ${imported.length}개 기록으로 현재 기록 ${memos.length}개를 교체할까요?`)) return;
+        memos = imported.map((memo) => ({
+          id: memo.id,
+          date: memo.date,
+          title: memo.title,
+          category: memo.category,
+          content: memo.content,
+          createdAt: typeof memo.createdAt === "string" ? memo.createdAt : new Date().toISOString(),
+          updatedAt: typeof memo.updatedAt === "string" ? memo.updatedAt : new Date().toISOString()
+        }));
+        const saved = persistMemos();
+        renderMemos();
+        listStatus.textContent = saved ? `${memos.length}개 기록을 가져왔습니다.` : "가져온 기록을 브라우저에 저장하지 못했습니다.";
+      } catch (error) {
+        listStatus.textContent = error instanceof SyntaxError
+          ? "백업 파일을 읽지 못했습니다. JSON 파일이 맞는지 확인해 주세요."
+          : error.message;
+      }
+    });
+
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (!Array.isArray(parsed)) throw new Error("저장된 메모 데이터 형식이 올바르지 않습니다.");
+        memos = parsed;
+      }
+    } catch (error) {
+      storageAvailable = false;
+      listStatus.textContent = `저장된 메모를 불러오지 못했습니다: ${error.message}`;
+    }
+    dateInput.value = getLocalDateValue();
+    renderMemos();
+  </script>
+</body>
+</html>
