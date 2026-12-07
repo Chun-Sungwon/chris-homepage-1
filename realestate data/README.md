@@ -23,3 +23,13 @@ GET /api/apt-trades?regionCode=41281&month=202610
 - 서울시·고양시 외 지역은 `functions/api/apt-trades.js`의 `REGIONS` 목록에 코드와 이름을 추가해야 합니다.
 
 성공 응답에는 거래 내역(`records`)과 조회 결과 요약(`analysis`)이 포함됩니다. 금액은 API 원자료 단위인 만원이며, 요약에는 거래 건수·아파트 단지 수·평균/중앙 거래금액·평균 ㎡당 거래금액이 포함됩니다. 실거래 내역은 사용자가 지역과 계약 월을 선택할 때 API에서 가져옵니다.
+
+# 상업·업무용 부동산 매매 실거래가 API
+
+상업·업무용 부동산 매매 실거래는 국토교통부 `RTMSDataSvcNrgTrade/getRTMSDataSvcNrgTrade` 공개 API를 사용합니다. Cloudflare Pages 함수는 `functions/api/commercial-trades.js`이며 기존 아파트 API와 같은 `DATA_GO_KR_SERVICE_KEY` 환경 변수를 사용합니다.
+
+호출 방법:
+
+```text
+GET /api/commercial-trades?regionCode=41281&month=202610
+```

@@ -222,6 +222,7 @@
     <nav aria-label="지역별 분석 메뉴">
       <a href="Chris_homepage.html">홈으로</a>
       <a href="#transactions">실거래가</a>
+      <a href="#commercial-transactions">상업용 실거래</a>
       <a href="#goyang">고양시</a>
       <a href="#seoul">서울시</a>
     </nav>
@@ -329,6 +330,77 @@
             <p class="transaction-source">출처: <a href="https://www.data.go.kr/data/15126469/openapi.do" target="_blank" rel="noopener noreferrer">국토교통부 아파트 매매 실거래가 공개 자료</a> · 거래 신고 및 자료 갱신 시점에 따라 내용이 달라질 수 있습니다.</p>
           </article>
 
+          <article class="detail-card" id="commercial-transactions">
+            <h2>상업·업무용 부동산 매매 실거래가</h2>
+            <p class="transaction-intro">국토교통부 상업·업무용 부동산 매매 실거래 자료를 조회합니다. 지역과 계약 월을 선택하면 토지면적·건물면적·건물 용도 등 신고 내역을 확인할 수 있습니다.</p>
+            <div class="transaction-controls">
+              <label for="commercial-region">지역
+                <select id="commercial-region">
+                  <optgroup label="고양시">
+                    <option value="41281" selected>덕양구</option>
+                    <option value="41285">일산동구</option>
+                    <option value="41287">일산서구</option>
+                  </optgroup>
+                  <optgroup label="서울시">
+                    <option value="11110">종로구</option>
+                    <option value="11140">중구</option>
+                    <option value="11170">용산구</option>
+                    <option value="11200">성동구</option>
+                    <option value="11215">광진구</option>
+                    <option value="11230">동대문구</option>
+                    <option value="11260">중랑구</option>
+                    <option value="11290">성북구</option>
+                    <option value="11305">강북구</option>
+                    <option value="11320">도봉구</option>
+                    <option value="11350">노원구</option>
+                    <option value="11380">은평구</option>
+                    <option value="11410">서대문구</option>
+                    <option value="11440">마포구</option>
+                    <option value="11470">양천구</option>
+                    <option value="11500">강서구</option>
+                    <option value="11530">구로구</option>
+                    <option value="11545">금천구</option>
+                    <option value="11560">영등포구</option>
+                    <option value="11590">동작구</option>
+                    <option value="11620">관악구</option>
+                    <option value="11650">서초구</option>
+                    <option value="11680">강남구</option>
+                    <option value="11710">송파구</option>
+                    <option value="11740">강동구</option>
+                  </optgroup>
+                </select>
+              </label>
+              <label for="commercial-month">계약 월
+                <input id="commercial-month" type="month" required>
+              </label>
+              <button id="commercial-refresh" type="button">다시 조회</button>
+            </div>
+            <dl class="analysis-grid" id="commercial-analysis" aria-label="상업용 부동산 실거래 분석 요약" hidden>
+              <div class="analysis-card"><dt>거래 건수</dt><dd id="commercial-count">—</dd></div>
+              <div class="analysis-card"><dt>평균 거래금액</dt><dd id="commercial-average">—</dd></div>
+              <div class="analysis-card"><dt>중앙 거래금액</dt><dd id="commercial-median">—</dd></div>
+              <div class="analysis-card"><dt>평균 ㎡당 거래금액</dt><dd id="commercial-unit-price">—</dd></div>
+            </dl>
+            <p class="transaction-status" id="commercial-status" role="status" aria-live="polite">실거래 자료를 불러오는 중입니다.</p>
+            <div class="transaction-table-wrap" id="commercial-results" hidden>
+              <table class="transaction-table">
+                <caption id="commercial-caption">상업·업무용 부동산 매매 실거래 목록</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">계약일</th>
+                    <th scope="col">법정동·지번</th>
+                    <th scope="col">건물면적</th>
+                    <th scope="col">건물 용도</th>
+                    <th scope="col">지목 용도</th>
+                    <th scope="col">거래금액</th>
+                  </tr>
+                </thead>
+                <tbody id="commercial-rows"></tbody>
+              </table>
+            </div>
+            <p class="transaction-source">출처: <a href="https://www.data.go.kr/iim/api/selectAPIAcountView.do?publicDataDetailPk=uddi%3A6c2582df-1f7b-40ec-84f5-8938c5b366f9_202407171114" target="_blank" rel="noopener noreferrer">국토교통부 상업·업무용 부동산 매매 실거래가 공개 자료</a> · 거래 신고 및 자료 갱신 시점에 따라 내용이 달라질 수 있습니다.</p>
+          </article>
+
           <article class="detail-card" id="goyang">
             <h2>고양시 분석</h2>
             <p>일산신도시, 덕양구, 삼송·창릉·향동 등 생활권의 입지 특성과 공급 계획을 구분해 확인합니다. 대상 지역의 재건축·재개발 가능성보다 우선 교통, 학군, 생활 인프라, 매수 목적과 예산을 기준으로 물건을 비교하는 것이 중요합니다.</p>
@@ -358,10 +430,19 @@
     const rowsElement = document.getElementById("transaction-rows");
     const captionElement = document.getElementById("transaction-caption");
     const analysisElement = document.getElementById("transaction-analysis");
+    const commercialRegionSelect = document.getElementById("commercial-region");
+    const commercialMonthInput = document.getElementById("commercial-month");
+    const commercialRefreshButton = document.getElementById("commercial-refresh");
+    const commercialStatusElement = document.getElementById("commercial-status");
+    const commercialResultsElement = document.getElementById("commercial-results");
+    const commercialRowsElement = document.getElementById("commercial-rows");
+    const commercialCaptionElement = document.getElementById("commercial-caption");
+    const commercialAnalysisElement = document.getElementById("commercial-analysis");
     const apiBaseUrl = window.location.hostname === "chris-homepage-1.pages.dev"
       ? ""
       : "https://chris-homepage-1.pages.dev";
     let activeRequest;
+    let commercialActiveRequest;
 
     function setDefaultMonth() {
       const currentMonth = new Date();
@@ -370,6 +451,8 @@
       previousMonth.setDate(1);
       previousMonth.setMonth(previousMonth.getMonth() - 1);
       monthInput.value = previousMonth.getFullYear() + "-" + String(previousMonth.getMonth() + 1).padStart(2, "0");
+      commercialMonthInput.value = previousMonth.getFullYear() + "-" + String(previousMonth.getMonth() + 1).padStart(2, "0");
+      commercialMonthInput.max = monthInput.max;
     }
 
     function addCell(row, value) {
@@ -470,11 +553,101 @@
       }
     }
 
+    function renderCommercialAnalysis(analysis) {
+      document.getElementById("commercial-count").textContent = analysis.transactionCount.toLocaleString("ko-KR") + "건";
+      document.getElementById("commercial-average").textContent = analysis.averageAmount === null
+        ? "—"
+        : analysis.averageAmount.toLocaleString("ko-KR") + "만원";
+      document.getElementById("commercial-median").textContent = analysis.medianAmount === null
+        ? "—"
+        : analysis.medianAmount.toLocaleString("ko-KR") + "만원";
+      document.getElementById("commercial-unit-price").textContent = analysis.averageUnitPrice === null
+        ? "—"
+        : analysis.averageUnitPrice.toLocaleString("ko-KR") + "만원/㎡";
+      commercialAnalysisElement.hidden = false;
+    }
+
+    function renderCommercialRecords(data) {
+      commercialRowsElement.replaceChildren();
+      commercialCaptionElement.textContent = data.region + " · " + data.month.slice(0, 4) + "년 " + Number(data.month.slice(4)) + "월 · " + data.totalCount.toLocaleString("ko-KR") + "건";
+      renderCommercialAnalysis(data.analysis);
+      const sortedRecords = data.records.slice().sort(function (left, right) {
+        return Number(right.dealDay || 0) - Number(left.dealDay || 0);
+      });
+
+      for (const record of sortedRecords) {
+        const row = document.createElement("tr");
+        addCell(row, record.dealYear + "-" + String(record.dealMonth || "").padStart(2, "0") + "-" + String(record.dealDay || "").padStart(2, "0"));
+        addCell(row, [record.legalDong, record.lotNumber].filter(Boolean).join(" "));
+        addCell(row, record.buildingArea ? record.buildingArea + "㎡" : "");
+        addCell(row, record.buildingUse);
+        addCell(row, record.landUse);
+        addCell(row, formatAmount(record.amount));
+        commercialRowsElement.appendChild(row);
+      }
+
+      commercialResultsElement.hidden = data.records.length === 0;
+      commercialStatusElement.textContent = data.records.length
+        ? "총 " + data.totalCount.toLocaleString("ko-KR") + "건의 실거래 자료를 불러왔습니다."
+        : "해당 지역과 계약 월에 조회된 거래가 없습니다.";
+    }
+
+    async function loadCommercialTransactions() {
+      if (commercialActiveRequest) commercialActiveRequest.abort();
+      const controller = new AbortController();
+      commercialActiveRequest = controller;
+      commercialRefreshButton.disabled = true;
+      commercialResultsElement.hidden = true;
+      commercialAnalysisElement.hidden = true;
+      commercialRowsElement.replaceChildren();
+      commercialStatusElement.textContent = "실거래 자료를 불러오는 중입니다.";
+
+      try {
+        const month = commercialMonthInput.value.replace("-", "");
+        if (!/^\d{6}$/.test(month)) throw new Error("조회할 계약 월을 선택해 주세요.");
+
+        const query = new URLSearchParams({
+          regionCode: commercialRegionSelect.value,
+          month: month,
+        });
+        const response = await fetch(apiBaseUrl + "/api/commercial-trades?" + query.toString(), {
+          headers: { Accept: "application/json" },
+          signal: controller.signal,
+        });
+        const contentType = response.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) {
+          throw new Error("상업용 실거래 API가 배포되지 않았거나 잘못된 주소로 응답했습니다.");
+        }
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error
+            ? data.error + (data.detail ? " (" + data.detail + ")" : "")
+            : "실거래 자료를 불러오지 못했습니다.");
+        }
+        if (commercialActiveRequest !== controller) return;
+        renderCommercialRecords(data);
+      } catch (error) {
+        if (error && error.name !== "AbortError" && commercialActiveRequest === controller) {
+          commercialStatusElement.textContent = error instanceof Error
+            ? error.message
+            : "실거래 자료를 불러오지 못했습니다.";
+        }
+      } finally {
+        if (commercialActiveRequest === controller) {
+          commercialRefreshButton.disabled = false;
+        }
+      }
+    }
+
     setDefaultMonth();
     refreshButton.addEventListener("click", loadTransactions);
     regionSelect.addEventListener("change", loadTransactions);
     monthInput.addEventListener("change", loadTransactions);
+    commercialRefreshButton.addEventListener("click", loadCommercialTransactions);
+    commercialRegionSelect.addEventListener("change", loadCommercialTransactions);
+    commercialMonthInput.addEventListener("change", loadCommercialTransactions);
     loadTransactions();
+    loadCommercialTransactions();
   </script>
 </body>
 </html>
