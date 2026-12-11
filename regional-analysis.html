@@ -222,6 +222,7 @@
     <nav aria-label="지역별 분석 메뉴">
       <a href="Chris_homepage.html">홈으로</a>
       <a href="#transactions">실거래가</a>
+      <a href="#apt-rent-transactions">아파트 전월세</a>
       <a href="#commercial-transactions">상업용 실거래</a>
       <a href="#goyang">고양시</a>
       <a href="#seoul">서울시</a>
@@ -330,6 +331,80 @@
             <p class="transaction-source">출처: <a href="https://www.data.go.kr/data/15126469/openapi.do" target="_blank" rel="noopener noreferrer">국토교통부 아파트 매매 실거래가 공개 자료</a> · 거래 신고 및 자료 갱신 시점에 따라 내용이 달라질 수 있습니다.</p>
           </article>
 
+          <article class="detail-card" id="apt-rent-transactions">
+            <h2>아파트 전월세 실거래가</h2>
+            <p class="transaction-intro">국토교통부 아파트 전월세 실거래 자료를 조회합니다. 지역과 계약 월을 선택하면 전세·월세 구분, 보증금, 월세 등 신고 내역을 확인할 수 있습니다.</p>
+            <div class="transaction-controls">
+              <label for="rent-region">지역
+                <select id="rent-region">
+                  <optgroup label="고양시">
+                    <option value="41281" selected>덕양구</option>
+                    <option value="41285">일산동구</option>
+                    <option value="41287">일산서구</option>
+                  </optgroup>
+                  <optgroup label="서울시">
+                    <option value="11110">종로구</option>
+                    <option value="11140">중구</option>
+                    <option value="11170">용산구</option>
+                    <option value="11200">성동구</option>
+                    <option value="11215">광진구</option>
+                    <option value="11230">동대문구</option>
+                    <option value="11260">중랑구</option>
+                    <option value="11290">성북구</option>
+                    <option value="11305">강북구</option>
+                    <option value="11320">도봉구</option>
+                    <option value="11350">노원구</option>
+                    <option value="11380">은평구</option>
+                    <option value="11410">서대문구</option>
+                    <option value="11440">마포구</option>
+                    <option value="11470">양천구</option>
+                    <option value="11500">강서구</option>
+                    <option value="11530">구로구</option>
+                    <option value="11545">금천구</option>
+                    <option value="11560">영등포구</option>
+                    <option value="11590">동작구</option>
+                    <option value="11620">관악구</option>
+                    <option value="11650">서초구</option>
+                    <option value="11680">강남구</option>
+                    <option value="11710">송파구</option>
+                    <option value="11740">강동구</option>
+                  </optgroup>
+                </select>
+              </label>
+              <label for="rent-month">계약 월
+                <input id="rent-month" type="month" required>
+              </label>
+              <button id="rent-refresh" type="button">다시 조회</button>
+            </div>
+            <dl class="analysis-grid" id="rent-analysis" aria-label="아파트 전월세 실거래 분석 요약" hidden>
+              <div class="analysis-card"><dt>거래 건수</dt><dd id="rent-count">—</dd></div>
+              <div class="analysis-card"><dt>아파트 단지 수</dt><dd id="rent-apartments">—</dd></div>
+              <div class="analysis-card"><dt>평균 보증금</dt><dd id="rent-average-deposit">—</dd></div>
+              <div class="analysis-card"><dt>평균 월세</dt><dd id="rent-average-monthly">—</dd></div>
+            </dl>
+            <p class="transaction-status" id="rent-status" role="status" aria-live="polite">전월세 자료를 불러오는 중입니다.</p>
+            <div class="transaction-table-wrap" id="rent-results" hidden>
+              <table class="transaction-table">
+                <caption id="rent-caption">아파트 전월세 실거래 목록</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">계약일</th>
+                    <th scope="col">아파트</th>
+                    <th scope="col">법정동·지번</th>
+                    <th scope="col">전용면적</th>
+                    <th scope="col">층</th>
+                    <th scope="col">전세·월세</th>
+                    <th scope="col">계약구분</th>
+                    <th scope="col">보증금</th>
+                    <th scope="col">월세</th>
+                  </tr>
+                </thead>
+                <tbody id="rent-rows"></tbody>
+              </table>
+            </div>
+            <p class="transaction-source">출처: <a href="https://www.data.go.kr/iim/api/selectAPIAcountView.do?pageIndex=1&amp;searchCondition3=total&amp;publicDataDetailPk=uddi%3Aa393438c-b343-4617-83a9-a35d171c677c_202407171119&amp;prcuseReqstSeqNo=136235183&amp;cloudApi=0&amp;publicDataTyCode=PR0027&amp;deleteAt=&amp;reqstStepCode=&amp;startDt=&amp;endDt=&amp;searchCondition1=&amp;searchCondition2=&amp;searchKeyword1=" target="_blank" rel="noopener noreferrer">국토교통부 아파트 전월세 실거래 자료</a> · 거래 신고 및 자료 갱신 시점에 따라 내용이 달라질 수 있습니다.</p>
+          </article>
+
           <article class="detail-card" id="commercial-transactions">
             <h2>상업·업무용 부동산 매매 실거래가</h2>
             <p class="transaction-intro">국토교통부 상업·업무용 부동산 매매 실거래 자료를 조회합니다. 지역과 계약 월을 선택하면 토지면적·건물면적·건물 용도 등 신고 내역을 확인할 수 있습니다.</p>
@@ -430,6 +505,14 @@
     const rowsElement = document.getElementById("transaction-rows");
     const captionElement = document.getElementById("transaction-caption");
     const analysisElement = document.getElementById("transaction-analysis");
+    const rentRegionSelect = document.getElementById("rent-region");
+    const rentMonthInput = document.getElementById("rent-month");
+    const rentRefreshButton = document.getElementById("rent-refresh");
+    const rentStatusElement = document.getElementById("rent-status");
+    const rentResultsElement = document.getElementById("rent-results");
+    const rentRowsElement = document.getElementById("rent-rows");
+    const rentCaptionElement = document.getElementById("rent-caption");
+    const rentAnalysisElement = document.getElementById("rent-analysis");
     const commercialRegionSelect = document.getElementById("commercial-region");
     const commercialMonthInput = document.getElementById("commercial-month");
     const commercialRefreshButton = document.getElementById("commercial-refresh");
@@ -442,6 +525,7 @@
       ? ""
       : "https://chris-homepage-1.pages.dev";
     let activeRequest;
+    let rentActiveRequest;
     let commercialActiveRequest;
 
     function setDefaultMonth() {
@@ -453,6 +537,8 @@
       monthInput.value = previousMonth.getFullYear() + "-" + String(previousMonth.getMonth() + 1).padStart(2, "0");
       commercialMonthInput.value = previousMonth.getFullYear() + "-" + String(previousMonth.getMonth() + 1).padStart(2, "0");
       commercialMonthInput.max = monthInput.max;
+      rentMonthInput.value = commercialMonthInput.value;
+      rentMonthInput.max = monthInput.max;
     }
 
     function addCell(row, value) {
@@ -553,6 +639,97 @@
       }
     }
 
+    function renderRentAnalysis(analysis) {
+      document.getElementById("rent-count").textContent = analysis.transactionCount.toLocaleString("ko-KR") + "건";
+      document.getElementById("rent-apartments").textContent = analysis.apartmentCount.toLocaleString("ko-KR") + "개";
+      document.getElementById("rent-average-deposit").textContent = analysis.averageDeposit === null
+        ? "—"
+        : analysis.averageDeposit.toLocaleString("ko-KR") + "만원";
+      document.getElementById("rent-average-monthly").textContent = analysis.averageMonthlyRent === null
+        ? "—"
+        : analysis.averageMonthlyRent.toLocaleString("ko-KR") + "만원";
+      rentAnalysisElement.hidden = false;
+    }
+
+    function renderRentRecords(data) {
+      rentRowsElement.replaceChildren();
+      rentCaptionElement.textContent = data.region + " · " + data.month.slice(0, 4) + "년 " + Number(data.month.slice(4)) + "월 · " + data.totalCount.toLocaleString("ko-KR") + "건";
+      renderRentAnalysis(data.analysis);
+      const sortedRecords = data.records.slice().sort(function (left, right) {
+        return Number(right.dealDay || 0) - Number(left.dealDay || 0);
+      });
+
+      for (const record of sortedRecords) {
+        const row = document.createElement("tr");
+        addCell(row, record.dealYear + "-" + String(record.dealMonth || "").padStart(2, "0") + "-" + String(record.dealDay || "").padStart(2, "0"));
+        addCell(row, record.apartment);
+        addCell(row, [record.legalDong, record.lotNumber].filter(Boolean).join(" "));
+        addCell(row, record.area ? record.area + "㎡" : "");
+        addCell(row, record.floor ? record.floor + "층" : "");
+        const monthlyRent = String(record.monthlyRent || "").replace(/,/g, "").trim();
+        const monthlyRentAmount = Number(monthlyRent);
+        addCell(row, monthlyRent && Number.isFinite(monthlyRentAmount)
+          ? monthlyRentAmount > 0 ? "월세" : "전세"
+          : "");
+        addCell(row, record.contractType);
+        addCell(row, formatAmount(record.deposit));
+        addCell(row, Number.isFinite(monthlyRentAmount) && monthlyRentAmount > 0
+          ? formatAmount(record.monthlyRent)
+          : "");
+        rentRowsElement.appendChild(row);
+      }
+
+      rentResultsElement.hidden = data.records.length === 0;
+      rentStatusElement.textContent = data.records.length
+        ? "총 " + data.totalCount.toLocaleString("ko-KR") + "건의 전월세 자료를 불러왔습니다."
+        : "해당 지역과 계약 월에 조회된 전월세 자료가 없습니다.";
+    }
+
+    async function loadRentTransactions() {
+      if (rentActiveRequest) rentActiveRequest.abort();
+      const controller = new AbortController();
+      rentActiveRequest = controller;
+      rentRefreshButton.disabled = true;
+      rentResultsElement.hidden = true;
+      rentAnalysisElement.hidden = true;
+      rentRowsElement.replaceChildren();
+      rentStatusElement.textContent = "전월세 자료를 불러오는 중입니다.";
+
+      try {
+        const month = rentMonthInput.value.replace("-", "");
+        if (!/^\d{6}$/.test(month)) throw new Error("조회할 계약 월을 선택해 주세요.");
+
+        const query = new URLSearchParams({
+          regionCode: rentRegionSelect.value,
+          month: month,
+        });
+        const response = await fetch(apiBaseUrl + "/api/apt-rent?" + query.toString(), {
+          headers: { Accept: "application/json" },
+          signal: controller.signal,
+        });
+        const contentType = response.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) {
+          throw new Error("아파트 전월세 API가 배포되지 않았거나 잘못된 주소로 응답했습니다.");
+        }
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error
+            ? data.error + (data.detail ? " (" + data.detail + ")" : "")
+            : "전월세 자료를 불러오지 못했습니다.");
+        }
+        if (rentActiveRequest !== controller) return;
+        renderRentRecords(data);
+      } catch (error) {
+        if (error && error.name !== "AbortError" && rentActiveRequest === controller) {
+          rentStatusElement.textContent = error instanceof Error
+            ? error.message
+            : "전월세 자료를 불러오지 못했습니다.";
+        }
+      } finally {
+        if (rentActiveRequest === controller) rentRefreshButton.disabled = false;
+      }
+    }
+
     function renderCommercialAnalysis(analysis) {
       document.getElementById("commercial-count").textContent = analysis.transactionCount.toLocaleString("ko-KR") + "건";
       document.getElementById("commercial-average").textContent = analysis.averageAmount === null
@@ -646,7 +823,11 @@
     commercialRefreshButton.addEventListener("click", loadCommercialTransactions);
     commercialRegionSelect.addEventListener("change", loadCommercialTransactions);
     commercialMonthInput.addEventListener("change", loadCommercialTransactions);
+    rentRefreshButton.addEventListener("click", loadRentTransactions);
+    rentRegionSelect.addEventListener("change", loadRentTransactions);
+    rentMonthInput.addEventListener("change", loadRentTransactions);
     loadTransactions();
+    loadRentTransactions();
     loadCommercialTransactions();
   </script>
 </body>
