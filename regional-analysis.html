@@ -302,7 +302,10 @@
               <label for="transaction-month">계약 월
                 <input id="transaction-month" type="month" required>
               </label>
-              <button id="transaction-refresh" type="button">다시 조회</button>
+              <label for="transaction-dong">동 이름
+                <input id="transaction-dong" type="search" placeholder="예: 장항동" autocomplete="off">
+              </label>
+              <button id="transaction-refresh" type="button">조회하기</button>
             </div>
             <dl class="analysis-grid" id="transaction-analysis" aria-label="실거래 분석 요약" hidden>
               <div class="analysis-card"><dt>거래 건수</dt><dd id="analysis-count">—</dd></div>
@@ -311,7 +314,7 @@
               <div class="analysis-card"><dt>중앙 거래금액</dt><dd id="analysis-median">—</dd></div>
               <div class="analysis-card"><dt>평균 ㎡당 거래금액</dt><dd id="analysis-unit-price">—</dd></div>
             </dl>
-            <p class="transaction-status" id="transaction-status" role="status" aria-live="polite">실거래 자료를 불러오는 중입니다.</p>
+            <p class="transaction-status" id="transaction-status" role="status" aria-live="polite">지역과 계약 월을 선택한 뒤 조회하기를 눌러 주세요.</p>
             <div class="transaction-table-wrap" id="transaction-results" hidden>
               <table class="transaction-table">
                 <caption id="transaction-caption">아파트 매매 실거래 목록</caption>
@@ -499,6 +502,7 @@
   <script>
     const regionSelect = document.getElementById("transaction-region");
     const monthInput = document.getElementById("transaction-month");
+    const dongInput = document.getElementById("transaction-dong");
     const refreshButton = document.getElementById("transaction-refresh");
     const statusElement = document.getElementById("transaction-status");
     const resultsElement = document.getElementById("transaction-results");
@@ -527,6 +531,7 @@
     let activeRequest;
     let rentActiveRequest;
     let commercialActiveRequest;
+    let transactionData;
 
     function setDefaultMonth() {
       const currentMonth = new Date();
@@ -569,11 +574,57 @@
       analysisElement.hidden = false;
     }
 
-    function renderRecords(data) {
+    function summarizeRecords(records) {
+      const amounts = records
+        .map(function (record) {
+          return Number(String(record.amount || "").replace(/,/g, "").trim());
+        })
+        .filter(function (amount) {
+          return Number.isFinite(amount) && amount > 0;
+        })
+        .sort(function (left, right) {
+          return left - right;
+        });
+      const unitPrices = records.reduce(function (prices, record) {
+        const amount = Number(String(record.amount || "").replace(/,/g, "").trim());
+        const area = Number(record.area);
+        if (Number.isFinite(amount) && amount > 0 && Number.isFinite(area) && area > 0) {
+          prices.push(amount / area);
+        }
+        return prices;
+      }, []);
+      const middle = Math.floor(amounts.length / 2);
+
+      return {
+        transactionCount: records.length,
+        apartmentCount: new Set(records.map(function (record) {
+          return record.apartment;
+        }).filter(Boolean)).size,
+        averageAmount: amounts.length
+          ? Math.round(amounts.reduce(function (sum, amount) { return sum + amount; }, 0) / amounts.length)
+          : null,
+        medianAmount: amounts.length
+          ? Math.round(amounts.length % 2
+            ? amounts[middle]
+            : (amounts[middle - 1] + amounts[middle]) / 2)
+          : null,
+        averageUnitPrice: unitPrices.length
+          ? Math.round(unitPrices.reduce(function (sum, price) { return sum + price; }, 0) / unitPrices.length * 10) / 10
+          : null,
+      };
+    }
+
+    function renderFilteredRecords() {
+      if (!transactionData) return;
       rowsElement.replaceChildren();
-      captionElement.textContent = data.region + " · " + data.month.slice(0, 4) + "년 " + Number(data.month.slice(4)) + "월 · " + data.totalCount.toLocaleString("ko-KR") + "건";
-      renderAnalysis(data.analysis);
-      const sortedRecords = data.records.slice().sort(function (left, right) {
+      const dong = dongInput.value.trim().toLocaleLowerCase("ko-KR");
+      const filteredRecords = transactionData.records.filter(function (record) {
+        return !dong || String(record.legalDong || "").toLocaleLowerCase("ko-KR").includes(dong);
+      });
+      captionElement.textContent = transactionData.region + " · " + transactionData.month.slice(0, 4) + "년 " + Number(transactionData.month.slice(4)) + "월 · "
+        + (dong ? filteredRecords.length.toLocaleString("ko-KR") + "건 / 전체 " + transactionData.totalCount.toLocaleString("ko-KR") + "건" : transactionData.totalCount.toLocaleString("ko-KR") + "건");
+      renderAnalysis(summarizeRecords(filteredRecords));
+      const sortedRecords = filteredRecords.slice().sort(function (left, right) {
         return Number(right.dealDay || 0) - Number(left.dealDay || 0);
       });
 
@@ -588,10 +639,30 @@
         rowsElement.appendChild(row);
       }
 
-      resultsElement.hidden = data.records.length === 0;
-      statusElement.textContent = data.records.length
-        ? "총 " + data.totalCount.toLocaleString("ko-KR") + "건의 실거래 자료를 불러왔습니다."
-        : "해당 지역과 계약 월에 조회된 거래가 없습니다.";
+      resultsElement.hidden = filteredRecords.length === 0;
+      statusElement.textContent = filteredRecords.length
+        ? dong
+          ? dongInput.value.trim() + " 검색 결과 " + filteredRecords.length.toLocaleString("ko-KR") + "건 / 전체 " + transactionData.totalCount.toLocaleString("ko-KR") + "건입니다."
+          : "총 " + transactionData.totalCount.toLocaleString("ko-KR") + "건의 실거래 자료를 불러왔습니다."
+        : dong
+          ? "동 이름에 일치하는 거래가 없습니다."
+          : "해당 지역과 계약 월에 조회된 거래가 없습니다.";
+    }
+
+    function renderRecords(data) {
+      transactionData = data;
+      renderFilteredRecords();
+    }
+
+    function resetTransactions() {
+      if (activeRequest) activeRequest.abort();
+      activeRequest = undefined;
+      transactionData = undefined;
+      refreshButton.disabled = false;
+      resultsElement.hidden = true;
+      analysisElement.hidden = true;
+      rowsElement.replaceChildren();
+      statusElement.textContent = "지역과 계약 월을 선택한 뒤 조회하기를 눌러 주세요.";
     }
 
     async function loadTransactions() {
@@ -818,15 +889,15 @@
 
     setDefaultMonth();
     refreshButton.addEventListener("click", loadTransactions);
-    regionSelect.addEventListener("change", loadTransactions);
-    monthInput.addEventListener("change", loadTransactions);
+    regionSelect.addEventListener("change", resetTransactions);
+    monthInput.addEventListener("change", resetTransactions);
+    dongInput.addEventListener("input", renderFilteredRecords);
     commercialRefreshButton.addEventListener("click", loadCommercialTransactions);
     commercialRegionSelect.addEventListener("change", loadCommercialTransactions);
     commercialMonthInput.addEventListener("change", loadCommercialTransactions);
     rentRefreshButton.addEventListener("click", loadRentTransactions);
     rentRegionSelect.addEventListener("change", loadRentTransactions);
     rentMonthInput.addEventListener("change", loadRentTransactions);
-    loadTransactions();
     loadRentTransactions();
     loadCommercialTransactions();
   </script>
